@@ -583,7 +583,7 @@ html[lang=ar] body{font-family:"Josefin Sans",Tahoma,"Segoe UI","Noto Sans Arabi
     <div><h4>Learn</h4><ul><li><a href="#how-it-works">How it works</a></li><li><a href="#services">Services</a></li><li><a href="#guides">Guides</a></li><li><a href="#faq">FAQ</a></li><li><a href="#g-cv">CV templates</a></li></ul></div>
     <div><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#fees">Fees and terms</a></li><li><a href="#apply">Apply</a></li></ul></div>
   </div>
-  <div class="fb"><span>© 2026 Safe Journey Program</span><span>Connecting Africa to Europe</span></div>
+  <div class="fb"><span id="copy">© 2026 Safe Journey Program</span><span>Connecting Africa to Europe</span></div>
 </div></footer>
 <button class="top-b" id="tb" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 15l6-6 6 6"/></svg></button>
 
@@ -665,7 +665,7 @@ const apply=l=>{const d=l==='en'?{}:(D[l]||{});const miss=[];
   if(u.t){const a=u.o.match(/^\s*/)[0],b=u.o.match(/\s*$/)[0];u.t.nodeValue=v==null?u.o:a+v+b}
   else if(u.svg)u.e.textContent=v==null?u.o:v;
   else u.e.innerHTML=v==null?u.o:v});
- document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';lb.forEach(b=>{const on=b.dataset.l===l;b.classList.toggle('on',on);b.setAttribute('aria-current',on)});const fb=sel.querySelector('[data-l="'+l+'"] .fl');lcur.innerHTML=fb.outerHTML.replace(/fg([bt])/g,'fg$12')+l.toUpperCase();ldClose();try{localStorage.setItem('sjp-lang',l)}catch(e){}
+ {const c=document.getElementById('copy');c.textContent=c.textContent.replace(/\d{4}/,new Date().getFullYear())}document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';lb.forEach(b=>{const on=b.dataset.l===l;b.classList.toggle('on',on);b.setAttribute('aria-current',on)});const fb=sel.querySelector('[data-l="'+l+'"] .fl');lcur.innerHTML=fb.outerHTML.replace(/fg([bt])/g,'fg$12')+l.toUpperCase();ldClose();try{localStorage.setItem('sjp-lang',l)}catch(e){}
  const pg=document.querySelector('.page.on');const h=pg&&pg.id!=='p-home'&&pg.querySelector('h1');document.title=(h?h.textContent+' · ':'')+'Safe Journey Program';
  if(miss.length)console.log('i18n missing',l,miss)};
 lb.forEach(b=>b.addEventListener('click',()=>apply(b.dataset.l)));
