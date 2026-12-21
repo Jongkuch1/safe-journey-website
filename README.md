@@ -5,7 +5,7 @@ The website of the Safe Journey Program (SJP), which helps young people from Rwa
 ## What is here
 
 - `index.html`: the whole site in one file (HTML, CSS and JavaScript, no build step). Pages are reached with hash links such as `#about`, `#fees` and `#apply`.
-- The site is available in English, Kinyarwanda, Kiswahili and French. The translations live in a dictionary in the script at the end of `index.html`, keyed by the English text. Any new or changed English text needs new entries, or it stays in English. The translations were machine-made and should be checked by native speakers.
+- The site is available in English, Kinyarwanda, Kiswahili, French, German and Arabic (right-to-left). The translations live in a dictionary in the script at the end of `index.html`, keyed by the English text. Any new or changed English text needs new entries, or it stays in English. The translations were machine-made and should be checked by native speakers.
 
 ## Run it locally
 
