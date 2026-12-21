@@ -98,6 +98,7 @@ section+section{padding-top:0}
 .mini{list-style:none;margin:0;padding:0;counter-reset:m}
 .mini li{counter-increment:m;display:grid;grid-template-columns:30px 1fr;padding:9px 0;border-bottom:1px solid var(--line)}
 .mini li::before{content:counter(m);color:var(--or);font-weight:700}
+html[lang=ar] .steps li::before{content:counter(s,arabic-indic)}html[lang=ar] .mini li::before{content:counter(m,arabic-indic)}
 .ticks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .ticks li{display:flex;gap:10px}
 .ticks li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--or) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/12px no-repeat}
@@ -654,7 +655,7 @@ const apply=l=>{const d=l==='en'?{}:(D[l]||{});const miss=[];
   if(u.t){const a=u.o.match(/^\s*/)[0],b=u.o.match(/\s*$/)[0];u.t.nodeValue=v==null?u.o:a+v+b}
   else if(u.svg)u.e.textContent=v==null?u.o:v;
   else u.e.innerHTML=v==null?u.o:v});
- {const c=document.getElementById('copy');c.textContent=c.textContent.replace(/\d{4}/,new Date().getFullYear())}document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';lb.forEach(b=>{const on=b.dataset.l===l;b.classList.toggle('on',on);b.setAttribute('aria-current',on)});const fb=sel.querySelector('[data-l="'+l+'"] .fl');lcur.innerHTML=fb.outerHTML.replace(/fg([bt])/g,'fg$12')+l.toUpperCase();ldClose();try{localStorage.setItem('sjp-lang',l)}catch(e){}
+ {const c=document.getElementById('copy');c.textContent=c.textContent.replace(/\d{4}/,new Date().getFullYear())}if(l==='ar'){const AD='٠١٢٣٤٥٦٧٨٩';const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=tw.nextNode()){if(!/\d/.test(n.nodeValue)||n.parentNode.closest('script,style,#lang,#ld'))continue;n.nodeValue=n.nodeValue.replace(/(\d),(?=\d{3}\b)/g,'$1٬').replace(/(\d)\.(?=\d)/g,'$1٫').replace(/(^|[^A-Za-z\d])(\d+)/g,(m,a,d)=>a+d.replace(/\d/g,x=>AD[x]))}}document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';lb.forEach(b=>{const on=b.dataset.l===l;b.classList.toggle('on',on);b.setAttribute('aria-current',on)});const fb=sel.querySelector('[data-l="'+l+'"] .fl');lcur.innerHTML=fb.outerHTML.replace(/fg([bt])/g,'fg$12')+l.toUpperCase();ldClose();try{localStorage.setItem('sjp-lang',l)}catch(e){}
  const pg=document.querySelector('.page.on');const h=pg&&pg.id!=='p-home'&&pg.querySelector('h1');document.title=(h?h.textContent+' · ':'')+'Safe Journey Program';if(window.SJPfix)SJPfix()};
 lb.forEach(b=>b.addEventListener('click',()=>apply(b.dataset.l)));
 const retitle=()=>{const l=document.documentElement.lang;if(l!=='en'){const pg=document.querySelector('.page.on');const h=pg&&pg.id!=='p-home'&&pg.querySelector('h1');document.title=(h?h.textContent+' · ':'')+'Safe Journey Program'}};addEventListener('hashchange',retitle);addEventListener('sjp-route',retitle);
