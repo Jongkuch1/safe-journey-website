@@ -19,6 +19,7 @@ p{margin:0}p+p{margin-top:12px}
 .o{color:var(--or)}.mute{color:var(--mute)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;background:var(--or);color:#fff;font-weight:600;font-size:16px;border:0;cursor:pointer;text-decoration:none;transition:background .2s}
 .btn:hover{background:#cf640a}
+nav.main>a.btn{background:var(--or);color:#fff;font-weight:600;border-radius:999px;justify-content:center;padding:0 26px;min-height:48px}nav.main>a.btn:hover{background:#cf640a;color:#fff}
 .btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}.btn.ghost:hover{background:var(--navy);color:#fff}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
 /* header */
@@ -27,10 +28,14 @@ header .w{display:flex;align-items:center;gap:12px;height:72px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;margin-right:auto;text-decoration:none;white-space:nowrap}
 .brand i{flex-shrink:0;width:34px;height:34px;border-radius:10px;background:var(--or);display:grid;place-items:center}
 nav.main{display:flex;align-items:center;gap:2px}
-nav.main>a,.dd>button{white-space:nowrap;text-decoration:none;padding:10px 9px;border-radius:10px;font:400 16px "Josefin Sans",sans-serif;background:none;border:0;color:var(--navy);cursor:pointer;display:flex;align-items:center;gap:4px;min-height:44px}
-nav.main>a:hover,.dd>button:hover{color:var(--or)}
-nav.main a.on,.dd.on>button{color:var(--or);font-weight:600}
+nav.main>a,.dd-l,.dd-a{white-space:nowrap;text-decoration:none;padding:10px 9px;border-radius:10px;font:400 16px "Josefin Sans",sans-serif;background:none;border:0;color:var(--navy);cursor:pointer;display:flex;align-items:center;gap:4px;min-height:44px}
+nav.main>a:hover,.dd-l:hover,.dd-a:hover{color:var(--or)}
+nav.main a.on,.dd.on .dd-l{color:var(--or);font-weight:600}
 .dd{position:relative}
+.dd-h{display:flex;align-items:center}
+.dd-l{padding-right:2px!important}
+.dd-a{padding:10px 6px!important;justify-content:center}
+.dd-a svg{transition:transform .2s}.dd.open .dd-a svg{transform:rotate(180deg)}
 .dd .sub{display:none;position:absolute;top:100%;left:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;min-width:260px;box-shadow:0 12px 30px rgba(17,24,39,.1)}
 .dd.open .sub{display:grid}
 .dd .sub a{text-decoration:none;padding:10px 12px;border-radius:10px}
@@ -42,8 +47,10 @@ nav.main a.on,.dd.on>button{color:var(--or);font-weight:600}
  header .btn{display:none}
  nav.main{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:10px 16px 18px;max-height:calc(100vh - 72px);overflow:auto}
  nav.main.open{display:flex}
- .dd .sub{position:static;box-shadow:none;border:0;padding:0 0 0 12px;display:grid}
- .dd>button{display:none}
+ .dd .sub{position:static;box-shadow:none;border:0;padding:0 0 4px 12px}
+ .dd-h{justify-content:space-between}
+ .dd-l{flex:1}
+ .dd-a{width:44px;border:1px solid var(--line)!important;border-radius:10px}
  nav.main .btn{display:flex;margin-top:10px}
 }
 nav.main .btn{display:none}
@@ -138,9 +145,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
 .fl{display:inline-flex;width:22px;height:15px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px rgba(17,24,39,.12);flex-shrink:0}.fl svg{width:100%;height:100%;display:block}
 .car-nav{display:none}
 @media(max-width:760px){
- .car{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;scrollbar-width:none;margin:0 -20px;padding:2px 20px 6px;scroll-padding:0 20px}
+ .car{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none;padding:2px 1px 6px}
  .car::-webkit-scrollbar{display:none}
- .car>*{flex:0 0 84%;scroll-snap-align:start}
+ .car>*{flex:0 0 calc(100% - 2px);scroll-snap-align:center}
  .car-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px}
  .car-nav>button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer}
  .car-nav>button:disabled{opacity:.35;cursor:default}
@@ -162,7 +169,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
   <nav class="main" id="nav" aria-label="Main">
     <a href="#home" data-g="home">Home</a>
     <a href="#about" data-g="about">About</a>
-    <div class="dd" id="dd"><button aria-expanded="false" aria-controls="sub">Programmes <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="dd" id="dd"><div class="dd-h"><a class="dd-l" href="#programmes">Programmes</a><button type="button" class="dd-a" aria-expanded="false" aria-controls="sub" aria-label="Show the programmes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button></div>
       <div class="sub" id="sub">
         <a href="#programmes">All programmes<small>Compare the four pathways</small></a>
         <a href="#university">University<small>Bachelor's and Master's</small></a>
@@ -607,7 +614,7 @@ document.querySelectorAll('.car').forEach(c=>{const items=[...c.children];const 
  c.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);addEventListener('hashchange',()=>requestAnimationFrame(upd));upd()});
 const pages=[...document.querySelectorAll('.page')].map(p=>p.id.slice(2));
 const progs=P.map(p=>p[0]).concat('programmes');
-const nav=document.getElementById('nav'),mb=document.getElementById('mb'),dd=document.getElementById('dd'),ddb=dd.querySelector('button'),tb=document.getElementById('tb');
+const nav=document.getElementById('nav'),mb=document.getElementById('mb'),dd=document.getElementById('dd'),ddb=dd.querySelector('.dd-a'),tb=document.getElementById('tb');
 const closeMenus=()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded','false');dd.classList.remove('open');ddb.setAttribute('aria-expanded','false')};
 const pageOf=h=>{if(pages.includes(h))return[h,null];const el=document.getElementById(h);const pg=el&&el.closest('.page');return pg?[pg.id.slice(2),h]:['home',null]};
 const go=()=>{const h=decodeURIComponent(location.hash.slice(1))||'home';const[pg,anchor]=pageOf(h);
@@ -623,6 +630,7 @@ document.addEventListener('click',e=>{if(!dd.contains(e.target)){dd.classList.re
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()});
 addEventListener('scroll',()=>tb.classList.toggle('show',scrollY>700),{passive:true});
 tb.addEventListener('click',()=>scrollTo({top:0}));
+document.querySelectorAll('a.brand').forEach(a=>a.addEventListener('click',e=>{if(!location.hash||location.hash==='#home'){e.preventDefault();closeMenus();scrollTo({top:0,behavior:'smooth'})}}));
 addEventListener('hashchange',go);go();
 }
 </script>
