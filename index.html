@@ -598,11 +598,8 @@ const cards=P.map(p=>`<a class="card" href="#${p[0]}"><div class="ic"><svg width
 document.querySelectorAll('[data-cards]').forEach(e=>e.innerHTML=cards);
 const F=[["Is it really free to apply?","Yes. Applying is free. A service fee is charged only after everything is completed, and only under a written agreement that you sign before any paid work begins."],
 ["How much is the service fee?","There is no fixed price. The fee depends on the programme you apply for. We agree it with you in a one-to-one conversation and write it into your agreement. You pay it only after everything is completed."],
-["Who can apply?","Young people, students, graduates and other interested people from South Sudan, Uganda, Kenya, Rwanda and other African countries who want to pursue opportunities in Germany or elsewhere in Europe."],
 ["Can you guarantee me a visa or a place?","No. Nobody honest can. Visas, admissions, training contracts, fellowships and host-family agreements are decided by the institutions and authorities concerned. We help you prepare the strongest possible application."],
-["Which countries can I go to?","Germany is our main focus. We also support opportunities in Spain, Italy and other European countries where suitable opportunities exist."],
-["Is my personal information safe?","We use your details only to assess and support your application and never share them without your permission. The application form explains how your data is handled."],
-["I'm not sure which programme fits me. Can I still apply?","Yes. Choose \"not sure\" on the form. In step 3 we help you pick the pathway that suits your situation."]];
+["Is my personal information safe?","We use your details only to assess and support your application and never share them without your permission. The application form explains how your data is handled."]];
 document.getElementById('faqs').innerHTML=F.map(f=>`<details class="q" name="faq"><summary>${f[0]}</summary><div>${f[1]}</div></details>`).join('');
 document.querySelectorAll('#faqs details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('#faqs details[open]').forEach(o=>{if(o!==d)o.open=false})}));
 const arr=d=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -666,8 +663,7 @@ const apply=l=>{const d=l==='en'?{}:(D[l]||{});const miss=[];
   else if(u.svg)u.e.textContent=v==null?u.o:v;
   else u.e.innerHTML=v==null?u.o:v});
  {const c=document.getElementById('copy');c.textContent=c.textContent.replace(/\d{4}/,new Date().getFullYear())}document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';lb.forEach(b=>{const on=b.dataset.l===l;b.classList.toggle('on',on);b.setAttribute('aria-current',on)});const fb=sel.querySelector('[data-l="'+l+'"] .fl');lcur.innerHTML=fb.outerHTML.replace(/fg([bt])/g,'fg$12')+l.toUpperCase();ldClose();try{localStorage.setItem('sjp-lang',l)}catch(e){}
- const pg=document.querySelector('.page.on');const h=pg&&pg.id!=='p-home'&&pg.querySelector('h1');document.title=(h?h.textContent+' · ':'')+'Safe Journey Program';
- if(miss.length)console.log('i18n missing',l,miss)};
+ const pg=document.querySelector('.page.on');const h=pg&&pg.id!=='p-home'&&pg.querySelector('h1');document.title=(h?h.textContent+' · ':'')+'Safe Journey Program';};
 lb.forEach(b=>b.addEventListener('click',()=>apply(b.dataset.l)));
 addEventListener('hashchange',()=>{const l=document.documentElement.lang;if(l!=='en'){const pg=document.querySelector('.page.on');const h=pg&&pg.id!=='p-home'&&pg.querySelector('h1');document.title=(h?h.textContent+' · ':'')+'Safe Journey Program'}});
 let saved='en';try{saved=localStorage.getItem('sjp-lang')||'en'}catch(e){}
