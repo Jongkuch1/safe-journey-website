@@ -136,6 +136,19 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
 .ld-s button.on{color:var(--or);font-weight:600}
 .ld-s button,#lcur{display:flex;align-items:center;gap:10px}#lcur{gap:7px}
 .fl{display:inline-flex;width:22px;height:15px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px rgba(17,24,39,.12);flex-shrink:0}.fl svg{width:100%;height:100%;display:block}
+.car-nav{display:none}
+@media(max-width:760px){
+ .car{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;scrollbar-width:none;margin:0 -20px;padding:2px 20px 6px;scroll-padding:0 20px}
+ .car::-webkit-scrollbar{display:none}
+ .car>*{flex:0 0 84%;scroll-snap-align:start}
+ .car-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px}
+ .car-nav>button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer}
+ .car-nav>button:disabled{opacity:.35;cursor:default}
+ .car-dots{display:flex;gap:4px}
+ .car-dots button{width:22px;height:22px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+ .car-dots button::after{content:"";width:8px;height:8px;border-radius:50%;background:#d1d5db;transition:width .2s}
+ .car-dots button.on::after{width:20px;border-radius:4px;background:var(--or)}
+}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:400px){.brand{font-size:17px}.brand i{width:30px;height:30px}header .w{gap:10px}.ld-b{padding:10px 4px}}
 @media(max-width:360px){.brand i{display:none}.brand{font-size:16px}header .w{gap:6px;padding:0 14px}}
@@ -192,11 +205,11 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
 </div></div>
 <section><div class="w">
   <div class="sec-h"><h2>Four ways to <span class="o">go</span></h2><p>Each pathway is a different route to Europe. The right one depends on your education, interests, finances and goals.</p></div>
-  <div class="grid g4" data-cards></div>
+  <div class="grid g4 car" data-cards></div>
 </div></section>
 <section><div class="w">
   <div class="sec-h"><h2>Why Safe Journey</h2><p>Many qualified, motivated Africans miss opportunities abroad because they lack clear information, preparation or connections. We close those gaps.</p></div>
-  <div class="grid g3">
+  <div class="grid g3 car">
     <div class="box"><h3>One guide, start to finish</h3><p class="mute">From choosing a programme to your first weeks in Europe, you have one team that knows your case.</p></div>
     <div class="box"><h3>Honest and legal</h3><p class="mute">Only legitimate institutions and official visa routes. We tell you plainly what is possible, what it costs and how long it takes.</p></div>
     <div class="box"><h3>German made achievable</h3><p class="mute">Three of our four programmes depend on German. We plan your language journey with you from A1 upwards.</p></div>
@@ -237,7 +250,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
 </div></section>
 <section id="about-values"><div class="w">
   <div class="sec-h"><h2>Our approach and values</h2><p>Five principles guide every application we support.</p></div>
-  <div class="grid g3">
+  <div class="grid g3 car">
     <div class="box"><h3><span class="o">1.</span> Accessibility</h3><p class="mute">Making international opportunities and reliable guidance easier for Africans to reach.</p></div>
     <div class="box"><h3><span class="o">2.</span> Transparency</h3><p class="mute">Clear information about eligibility, costs, requirements and realistic outcomes before you commit.</p></div>
     <div class="box"><h3><span class="o">3.</span> Preparation</h3><p class="mute">Making sure you understand and prepare for the academic, financial, professional and immigration requirements of your pathway.</p></div>
@@ -340,7 +353,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
 </div></section>
 <section id="aus-fields"><div class="w">
   <div class="sec-h"><h2>Examples of Ausbildung fields</h2><p>Common areas for vocational training. Available places change by region and year, so we check current openings with you.</p></div>
-  <div class="grid g4">
+  <div class="grid g4 car">
     <div class="box"><h3>Care and health</h3><p class="mute">Nursing, elderly care, medical assistance</p></div>
     <div class="box"><h3>Hospitality</h3><p class="mute">Hotels, restaurants, cooking</p></div>
     <div class="box"><h3>Technical trades</h3><p class="mute">Electrician, mechatronics, plumbing and heating</p></div>
@@ -456,14 +469,14 @@ footer a{text-decoration:none}footer a:hover{color:var(--or)}
 <main class="page" id="p-services">
 <div class="ph"><div class="w"><p class="crumb"><a href="#home">Home</a> / Services</p><h1>Our <span class="o">services</span></h1>
 <p class="lead">What we provide across our four pathways. The exact services depend on your programme and your needs, and are set out in your agreement.</p></div></div>
-<section><div class="w grid g3">
+<section><div class="w"><div class="grid g3 car">
   <div class="box"><h3>Advice</h3><ul><li>International education and migration opportunity advice</li><li>Programme and destination selection</li><li>Financial preparation guidance</li></ul></div>
   <div class="box"><h3>Finding opportunities</h3><ul><li>University and vocational training places</li><li>Conferences, fellowships and forums</li><li>Au pair host-family matching</li></ul></div>
   <div class="box"><h3>Applications</h3><ul><li>Application preparation and document review</li><li>CV and motivation letter development</li><li>Interview preparation</li></ul></div>
   <div class="box"><h3>Language</h3><ul><li>German learning plan from A1 upwards</li><li>Coordination with tutors and language schools</li><li>Exam preparation guidance</li></ul></div>
   <div class="box"><h3>Visa and travel</h3><ul><li>Visa documents and application guidance</li><li>Appointment preparation</li><li>Pre-departure orientation</li></ul></div>
   <div class="box"><h3>Arrival</h3><ul><li>Accommodation guidance</li><li>Cultural orientation</li><li>General information and integration guidance</li></ul></div>
-</div></section>
+</div></div></section>
 <section><div class="w">
   <div class="cta"><div><h2>Free to apply</h2><p class="mute" style="margin-top:8px">The service fee depends on your programme, is agreed with you one-to-one, and is paid only after everything is completed.</p></div><a class="btn ghost" href="#fees">See fees and terms</a></div>
 </div></section>
@@ -582,6 +595,16 @@ const F=[["Is it really free to apply?","Yes. Applying is free. A service fee is
 ["I'm not sure which programme fits me. Can I still apply?","Yes. Choose \"not sure\" on the form. In step 3 we help you pick the pathway that suits your situation."]];
 document.getElementById('faqs').innerHTML=F.map(f=>`<details class="q" name="faq"><summary>${f[0]}</summary><div>${f[1]}</div></details>`).join('');
 document.querySelectorAll('#faqs details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('#faqs details[open]').forEach(o=>{if(o!==d)o.open=false})}));
+const arr=d=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+document.querySelectorAll('.car').forEach(c=>{const items=[...c.children];const nav=document.createElement('div');nav.className='car-nav';
+ nav.innerHTML=`<button type="button" aria-label="Previous">${arr('M15 6l-6 6 6 6')}</button><div class="car-dots">${items.map((_,i)=>`<button type="button" aria-label="${i+1} / ${items.length}"></button>`).join('')}</div><button type="button" aria-label="Next">${arr('M9 6l6 6-6 6')}</button>`;
+ c.after(nav);const[pv,nx]=[nav.firstElementChild,nav.lastElementChild];const dots=[...nav.querySelectorAll('.car-dots button')];
+ const step=()=>items[1]?items[1].offsetLeft-items[0].offsetLeft:c.clientWidth;
+ const cur=()=>Math.round(c.scrollLeft/step());
+ const upd=()=>{const i=Math.min(cur(),items.length-1);dots.forEach((d,k)=>d.classList.toggle('on',k===i));pv.disabled=c.scrollLeft<4;nx.disabled=c.scrollLeft+c.clientWidth>=c.scrollWidth-4};
+ const to=i=>c.scrollTo({left:i*step(),behavior:'smooth'});
+ pv.addEventListener('click',()=>to(cur()-1));nx.addEventListener('click',()=>to(cur()+1));dots.forEach((d,i)=>d.addEventListener('click',()=>to(i)));
+ c.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);addEventListener('hashchange',()=>requestAnimationFrame(upd));upd()});
 const pages=[...document.querySelectorAll('.page')].map(p=>p.id.slice(2));
 const progs=P.map(p=>p[0]).concat('programmes');
 const nav=document.getElementById('nav'),mb=document.getElementById('mb'),dd=document.getElementById('dd'),ddb=dd.querySelector('button'),tb=document.getElementById('tb');
