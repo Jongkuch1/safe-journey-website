@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""Build the deployable site with clean addresses (/about, /programmes/ausbildung, ...).
+
+Usage: python3 build_deploy.py <source index.html> <output repo folder>
+
+The master index.html uses #page links (it also runs as a claude.ai artifact).
+This script writes, into the output folder:
+  - index.html and one <page>/index.html per page, so every clean address
+    opens directly on a static host (Render serves folder/index.html);
+  - 404.html (the home page, used for unknown addresses);
+  - i18n-data.js (the translation dictionary, shared by every page);
+  - sitemap.xml and robots.txt.
+Each page file carries <meta name="sjp-paths">, which switches the router
+to clean addresses, plus its own <title> and canonical link.
+"""
+import json, os, re, sys
+
+SITE = 'https://safe-journey-program.onrender.com'
+src, out = sys.argv[1], sys.argv[2]
+s = open(src, encoding='utf-8').read()
+
+# 1. Move the translation dictionary into a shared file.
+m = re.search(r'const D=(\{.*?\});\n', s, re.S)
+open(os.path.join(out, 'i18n-data.js'), 'w', encoding='utf-8').write('window.SJP_D=' + m.group(1) + ';\n')
+s = s[:m.start()] + 'const D=window.SJP_D||{};\n' + s[m.end():]
+# load it just before the script that uses it
+i = s.rfind('<script', 0, m.start())
+s = s[:i] + '<script src="/i18n-data.js"></script>\n' + s[i:]
+
+pages = re.findall(r'<main class="page[^"]*" id="p-([^"]+)"', s)
+progs = ['university', 'ausbildung', 'conferences', 'au-pair']
+path_of = lambda p: '/' if p == 'home' else ('/programmes/' + p if p in progs else '/' + p)
+
+def page_html(pg):
+    h = s.replace('<head>', '<head>\n<meta name="sjp-paths" content="1">\n<link rel="canonical" href="' + SITE + path_of(pg) + '">', 1)
+    # show the right page before the script runs, and give it its own title
+    h = h.replace('class="page on"', 'class="page"')
+    h = h.replace('<main class="page" id="p-' + pg + '"', '<main class="page on" id="p-' + pg + '"', 1)
+    if pg != 'home':
+        t = re.search(r'id="p-' + re.escape(pg) + r'".*?<h1>(.*?)</h1>', h, re.S).group(1)
+        t = re.sub(r'<[^>]+>', '', t).strip()
+        h = re.sub(r'<title>.*?</title>', '<title>' + t + ' · Safe Journey Program</title>', h, count=1, flags=re.S)
+    # Links stay as #page in the HTML, because the translation keys contain them;
+    # the script rewrites them to clean addresses once translations are applied.
+    return h
+
+for pg in pages:
+    d = out if pg == 'home' else os.path.join(out, path_of(pg).strip('/'))
+    os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page_html(pg))
+open(os.path.join(out, '404.html'), 'w', encoding='utf-8').write(page_html('home'))
+open(os.path.join(out, 'sitemap.xml'), 'w').write(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    ''.join('  <url><loc>' + SITE + path_of(p) + '</loc></url>\n' for p in pages) + '</urlset>\n')
+open(os.path.join(out, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\nSitemap: ' + SITE + '/sitemap.xml\n')
+print('built', len(pages), 'pages')

@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="sjp-paths" content="1">
+<link rel="canonical" href="https://safe-journey-program.onrender.com/apply">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apply for Cohort 1 · Safe Journey Program</title>
+<meta name="claude:search" content="Multi-page website for the Safe Journey Program, connecting Africa to Europe. Simple white design with orange and navy in Josefin Sans. Available in English with Kinyarwanda, Kiswahili and French navigation. Pages cover the four programmes, CV templates (university, Ausbildung vocational training, conferences and fellowships, au pair), the eight-step process, services, guides on learning German, costs, scholarships and visas, fees, FAQ and how to apply.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--or:#e8730c;--or2:#f39c12;--tint:#fff5ea;--navy:#111827;--mute:#4b5563;--line:#e5e7eb}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--navy);font:400 17px/1.65 "Josefin Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3,h4{margin:0;line-height:1.15;font-weight:700}
+p{margin:0}p+p{margin-top:12px}
+.o{color:var(--or)}.mute{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;background:var(--or);color:#fff;font-weight:600;font-size:16px;border:0;cursor:pointer;text-decoration:none;transition:background .2s}
+.btn:hover{background:#cf640a}
+nav.main>a.btn{background:var(--or);color:#fff;font-weight:600;border-radius:999px;justify-content:center;padding:0 26px;min-height:48px}nav.main>a.btn:hover{background:#cf640a;color:#fff}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}.btn.ghost:hover{background:var(--navy);color:#fff}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:12px;height:72px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;margin-inline-end:auto;text-decoration:none;white-space:nowrap}
+.brand i{flex-shrink:0;width:34px;height:34px;border-radius:10px;background:var(--or);display:grid;place-items:center}
+nav.main{display:flex;align-items:center;gap:2px}
+nav.main>a,.dd-l,.dd-a{white-space:nowrap;text-decoration:none;padding:10px 9px;border-radius:10px;font:400 16px "Josefin Sans",sans-serif;background:none;border:0;color:var(--navy);cursor:pointer;display:flex;align-items:center;gap:4px;min-height:44px}
+nav.main>a:hover,.dd-l:hover,.dd-a:hover{color:var(--or)}
+nav.main a.on,.dd.on .dd-l{color:var(--or);font-weight:600}
+.dd{position:relative}
+.dd-h{display:flex;align-items:center}
+.dd-l{padding-inline-end:2px!important}
+.dd-a{padding:10px 6px!important;justify-content:center}
+.dd-a svg{transition:transform .2s}.dd.open .dd-a svg{transform:rotate(180deg)}
+.dd .sub{display:none;position:absolute;top:100%;inset-inline-start:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;min-width:260px;box-shadow:0 12px 30px rgba(17,24,39,.1)}
+.dd.open .sub{display:grid}
+.dd .sub a{text-decoration:none;padding:10px 12px;border-radius:10px}
+.dd .sub a:hover{background:var(--tint)}
+.dd .sub small{display:block;color:var(--mute);font-size:13px}
+.menu-b{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--navy);cursor:pointer;place-items:center}
+@media(max-width:1240px){
+ .menu-b{display:grid}
+ header .btn{display:none}
+ nav.main{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:10px 16px 18px;max-height:calc(100vh - 72px);overflow:auto}
+ nav.main.open{display:flex}
+ .dd .sub{position:static;box-shadow:none;border:0;padding:0 0 4px 12px}
+ .dd-h{justify-content:space-between}
+ .dd-l{flex:1}
+ .dd-a{width:44px;border:1px solid var(--line)!important;border-radius:10px}
+ nav.main .btn{display:flex;margin-top:10px}
+}
+nav.main .btn{display:none}
+@media(max-width:1240px){nav.main .btn{display:inline-flex}}
+/* page parts */
+.page{display:none}.page.on{display:block}
+.ph{background:var(--tint);padding:52px 0 44px}
+.crumb{font-size:15px;color:var(--mute);margin-bottom:12px}.crumb a{color:var(--or);text-decoration:none}
+.ph h1{font-size:clamp(34px,4.6vw,52px)}
+.ph p.lead{color:var(--mute);margin-top:14px;max-width:720px;font-size:19px}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.toc a{background:#fff;border:1px solid #f1d8bd;border-radius:999px;padding:8px 14px;font-size:15px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.toc a:hover{border-color:var(--or);color:var(--or)}
+section{padding:64px 0}
+section+section{padding-top:0}
+.sec-h{margin-bottom:24px;max-width:760px}
+.sec-h h2{font-size:clamp(26px,3.2vw,36px)}
+.sec-h p{color:var(--mute);margin-top:10px}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.box{border:1px solid var(--line);border-radius:20px;padding:26px}
+.box h3{font-size:21px;margin-bottom:12px}
+.box.t{background:var(--tint);border-color:var(--tint)}
+.box ul,.box ol,.prose ul,.prose ol{margin:0;padding-inline-start:22px}.box li,.prose li{margin:6px 0}
+.ic{width:52px;height:52px;border-radius:16px;background:var(--tint);color:var(--or);display:grid;place-items:center;margin-bottom:16px}
+.card{border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;text-decoration:none;transition:border-color .2s,transform .2s;background:#fff}
+.card:hover{border-color:var(--or);transform:translateY(-3px)}
+.card h3{font-size:22px;margin-bottom:6px}
+.card .tag{color:var(--or);font-weight:600;font-size:15px;margin-bottom:10px}
+.card p.d{color:var(--mute);flex:1}
+.card .go{margin-top:18px;font-weight:600;display:flex;gap:6px;align-items:center}
+.note{background:var(--tint);border-inline-start:4px solid var(--or);border-radius:10px;padding:14px 18px;font-size:16px;margin-top:20px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:14px;margin-top:8px}
+.fact{background:var(--tint);border-radius:16px;padding:18px}
+.fact b{display:block;font-size:24px;color:var(--or);line-height:1.1}
+.fact span{font-size:15px;color:var(--mute)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:46px 1fr;gap:16px;border:1px solid var(--line);border-radius:18px;padding:18px}
+.steps li::before{content:counter(s);width:42px;height:42px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font-weight:700}
+.steps h3{font-size:19px;margin-bottom:4px}.steps p{color:var(--mute);font-size:16px}
+.mini{list-style:none;margin:0;padding:0;counter-reset:m}
+.mini li{counter-increment:m;display:grid;grid-template-columns:30px 1fr;padding:9px 0;border-bottom:1px solid var(--line)}
+.mini li::before{content:counter(m);color:var(--or);font-weight:700}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ticks li{display:flex;gap:10px}
+.ticks li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--or) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/12px no-repeat}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:start;background:var(--tint);padding:12px;font-weight:600}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tw{border:1px solid var(--line);border-radius:18px;overflow:hidden}
+@media(max-width:700px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding:10px 12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:4px 0;padding-inline-start:8.5em}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;font-weight:600;color:var(--or)}}
+details.q{border:1px solid var(--line);border-radius:16px;padding:0 20px;margin-bottom:12px}
+details.q summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 0;font-weight:600;min-height:44px}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::after{content:"+";color:var(--or);font-size:26px;font-weight:400;line-height:1}
+details.q[open] summary::after{content:"−"}
+details.q>div{padding-bottom:18px;color:var(--mute)}
+.src{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:18px;margin-top:8px}
+.src a{color:var(--or)}
+.src ul{padding-inline-start:18px;margin:6px 0 0}
+/* hero */
+.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding-block:64px 72px}
+.pill{display:inline-block;background:var(--tint);color:var(--or);font-weight:600;font-size:15px;padding:8px 16px;border-radius:999px;margin-bottom:20px}
+.hero h1{font-size:clamp(40px,5.6vw,64px)}
+.hero p.lead{font-size:19px;color:var(--mute);margin:22px 0 30px;max-width:540px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.art{background:var(--tint);border-radius:28px;padding:24px}.art svg{width:100%;height:auto;display:block}
+@media(max-width:880px){.hero .w{grid-template-columns:1fr;gap:32px;padding-block:40px 48px}}
+.cta{background:var(--tint);border-radius:28px;padding:44px clamp(22px,5vw,60px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.cta h2{font-size:clamp(26px,3.4vw,36px)}
+footer{border-top:1px solid var(--line);padding:48px 0 28px;margin-top:40px}
+.fg{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:32px}
+@media(max-width:820px){.fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}}
+footer h4{font-size:16px;color:var(--or);margin-bottom:12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+footer a{text-decoration:none}footer a:hover{color:var(--or)}
+.fb{border-top:1px solid var(--line);margin-top:32px;padding-top:20px;font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.top-b{position:fixed;inset-inline-end:16px;bottom:16px;width:48px;height:48px;border-radius:50%;border:0;background:var(--or);color:#fff;cursor:pointer;display:none;place-items:center;box-shadow:0 6px 16px rgba(232,115,12,.35);z-index:10}
+.top-b.show{display:grid}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn{transition:none}.card:hover{transform:none}}
+.ld{position:relative;flex-shrink:0}
+.ld-b{white-space:nowrap;padding:10px 8px;border-radius:10px;font:600 16px "Josefin Sans",sans-serif;background:none;border:0;color:var(--navy);cursor:pointer;display:flex;align-items:center;gap:4px;min-height:44px}
+.ld-b:hover{color:var(--or)}
+.ld-s{display:none;position:absolute;top:100%;inset-inline-end:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;min-width:190px;box-shadow:0 12px 30px rgba(17,24,39,.1);z-index:30}
+.ld.open .ld-s{display:grid}
+.ld-s button{text-align:start;border:0;background:none;font:400 16px "Josefin Sans",sans-serif;color:var(--navy);padding:10px 12px;border-radius:10px;cursor:pointer;min-height:44px}
+.ld-s button:hover{background:var(--tint)}
+.ld-s button.on{color:var(--or);font-weight:600}
+html[lang=ar] body{font-family:"Josefin Sans",Tahoma,"Segoe UI","Noto Sans Arabic","Geeza Pro",sans-serif}
+[dir=rtl] .btn svg{transform:scaleX(-1)}
+.art svg{direction:ltr}
+.ld-s button,#lcur{display:flex;align-items:center;gap:10px}#lcur{gap:7px}
+.fl{display:inline-flex;width:22px;height:15px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px rgba(17,24,39,.12);flex-shrink:0}.fl svg{width:100%;height:100%;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:400px){.brand{font-size:17px}.brand i{width:30px;height:30px}header .w{gap:10px}.ld-b{padding:10px 4px}}
+@media(max-width:360px){.brand i{display:none}.brand{font-size:16px}header .w{gap:6px;padding:0 14px}}
+.box .ticks{padding-inline-start:0}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="w">
+  <a class="brand" href="#home"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16l20-8-6 12-3-5z"/><path d="M13 15l-4 5v-7"/></svg></i>Safe Journey</a>
+  <nav class="main" id="nav" aria-label="Main">
+    <a href="#home" data-g="home">Home</a>
+    <a href="#about" data-g="about">About</a>
+    <div class="dd" id="dd"><div class="dd-h"><a class="dd-l" href="#programmes">Programmes</a><button type="button" class="dd-a" aria-expanded="false" aria-controls="sub" aria-label="Show the programmes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button></div>
+      <div class="sub" id="sub">
+        <a href="#programmes">All programmes<small>Compare the four pathways</small></a>
+        <a href="#university">University<small>Bachelor's and Master's</small></a>
+        <a href="#ausbildung">Ausbildung<small>Vocational training in Germany</small></a>
+        <a href="#conferences">Conferences &amp; Fellowships<small>Global events and exchanges</small></a>
+        <a href="#au-pair">Au Pair<small>Live with a host family</small></a>
+      </div></div>
+    <a href="#how-it-works" data-g="how-it-works">How it works</a>
+    <a href="#services" data-g="services">Services</a>
+    <a href="#guides" data-g="guides">Guides</a>
+    <a href="#fees" data-g="fees">Fees</a>
+    <a href="#faq" data-g="faq">FAQ</a>
+    <a class="btn" href="#apply">Apply now</a>
+  </nav>
+<div class="ld" id="ld"><button type="button" class="ld-b" aria-expanded="false" aria-controls="lang" aria-label="Language"><span id="lcur"><i class="fl"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="fgb2"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="fgt2"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#fgb2)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#fgt2)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg></i>EN</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="ld-s" id="lang"><button type="button" data-l="en"><i class="fl"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="fgb"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="fgt"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#fgb)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#fgt)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg></i>English</button><button type="button" data-l="rw"><i class="fl"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#00A1DE" d="M0 0h60v20H0z"/><path fill="#FAD201" d="M0 20h60v10H0z"/><path fill="#20603D" d="M0 30h60v10H0z"/><circle cx="48" cy="9" r="4.5" fill="#E5BE01"/><g stroke="#E5BE01" stroke-width="1.4"><path d="M48 1.5v15M40.5 9h15M42.7 3.7l10.6 10.6M53.3 3.7L42.7 14.3"/></g><circle cx="48" cy="9" r="3.2" fill="#FAD201" stroke="#00A1DE" stroke-width=".8"/></svg></i>Kinyarwanda</button><button type="button" data-l="sw"><i class="fl"><svg viewBox="0 0 60 40" aria-hidden="true"><path d="M0 0h60v40H0z" fill="#fff"/><path d="M0 0h60v12H0z"/><path fill="#BB0000" d="M0 14h60v12H0z"/><path fill="#006600" d="M0 28h60v12H0z"/><ellipse cx="30" cy="20" rx="6" ry="12" fill="#BB0000" stroke="#000" stroke-width="1"/><path d="M30 9v22" stroke="#fff" stroke-width="1.2"/></svg></i>Kiswahili</button><button type="button" data-l="fr"><i class="fl"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#002395" d="M0 0h20v40H0z"/><path fill="#fff" d="M20 0h20v40H20z"/><path fill="#ED2939" d="M40 0h20v40H40z"/></svg></i>Français</button><button type="button" data-l="de"><i class="fl"><svg viewBox="0 0 60 36" aria-hidden="true"><path d="M0 0h60v12H0z"/><path fill="#DD0000" d="M0 12h60v12H0z"/><path fill="#FFCE00" d="M0 24h60v12H0z"/></svg></i>Deutsch</button><button type="button" data-l="ar"><i class="fl"><svg viewBox="0 0 60 30" aria-hidden="true"><path fill="#D21034" d="M0 0h60v10H0z"/><path fill="#fff" d="M0 10h60v10H0z"/><path d="M0 20h60v10H0z"/><path fill="#007229" d="M0 0l22 15L0 30z"/></svg></i>العربية</button></div></div>
+  <a class="btn" href="#apply">Apply</a>
+  <button class="menu-b" id="mb" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+
+<!-- ================= HOME ================= -->
+<main class="page" id="p-home">
+<div class="hero"><div class="w">
+  <div>
+    <span class="pill">Connecting Africa to Europe</span>
+    <h1>Your safe journey to <span class="o">Europe</span> starts here.</h1>
+    <p class="lead">Study, train, join global events or live with a host family in Germany and Europe. Cohort 1 is open to South Sudanese, wherever they live, and we guide you through every step, from the first question to the day you arrive.</p>
+    <div class="row"><a class="btn" href="#apply">Apply for Cohort 1</a><a class="btn ghost" href="#programmes">Explore programmes</a></div>
+    <p class="mute" style="margin-top:18px;font-size:15px">Applying is free. You pay only after everything is completed, under an agreement you sign first.</p>
+  </div>
+  <div class="art"><svg viewBox="0 0 440 380" role="img" aria-label="Flight route from South Sudan to Germany and Europe">
+    <defs><pattern id="d" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#f4c99a"/></pattern></defs>
+    <rect width="440" height="380" rx="20" fill="url(#d)"/>
+    <path d="M90 300C120 200 230 150 330 80" fill="none" stroke="#e8730c" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round"/>
+    <g transform="translate(212 168) rotate(-32)"><path d="M-16 0h30l8-4v8l-8-4M0 0l-8-14h6l12 14M0 0l-8 14h6l12-14" fill="#111827" stroke="#111827" stroke-width="2" stroke-linejoin="round"/></g>
+    <rect x="270" y="36" width="140" height="74" rx="16" fill="#fff"/><circle cx="296" cy="73" r="10" fill="#111827"/><text x="314" y="70" font-family="Josefin Sans" font-weight="700" font-size="17" fill="#111827">Germany</text><text x="314" y="89" font-family="Josefin Sans" font-size="13" fill="#4b5563">and Europe</text>
+    <rect x="20" y="268" width="270" height="80" rx="16" fill="#fff"/><circle cx="56" cy="308" r="10" fill="#e8730c"/><text x="74" y="303" font-family="Josefin Sans" font-weight="700" font-size="17" fill="#111827">South Sudan</text><text x="74" y="322" font-family="Josefin Sans" font-size="13" fill="#4b5563">Cohort 1</text>
+    <g font-family="Josefin Sans" font-size="14" font-weight="600"><rect x="300" y="250" width="110" height="34" rx="17" fill="#111827"/><text x="355" y="272" fill="#fff" text-anchor="middle">8 clear steps</text>
+    <rect x="40" y="70" width="128" height="34" rx="17" fill="#fff"/><text x="104" y="92" fill="#e8730c" text-anchor="middle">4 programmes</text></g>
+  </svg></div>
+</div></div>
+<section><div class="w">
+  <div class="sec-h"><h2>Four ways to <span class="o">go</span></h2><p>Each pathway is a different route to Europe. The right one depends on your education, interests, finances and goals.</p></div>
+  <div class="grid g4" data-cards></div>
+</div></section>
+<section><div class="w">
+  <div class="sec-h"><h2>Why Safe Journey</h2><p>Many qualified, motivated Africans miss opportunities abroad because they lack clear information, preparation or connections. We close those gaps.</p></div>
+  <div class="grid g3">
+    <div class="box"><h3>One guide, start to finish</h3><p class="mute">From choosing a programme to your first weeks in Europe, you have one team that knows your case.</p></div>
+    <div class="box"><h3>Honest and legal</h3><p class="mute">Only legitimate institutions and official visa routes. We tell you plainly what is possible, what it costs and how long it takes.</p></div>
+    <div class="box"><h3>German made achievable</h3><p class="mute">Three of our four programmes depend on German. We plan your language journey with you from A1 upwards.</p></div>
+  </div>
+</div></section>
+<section><div class="w">
+  <div class="sec-h"><h2>Start here</h2></div>
+  <div class="grid g4">
+    <a class="card" href="#how-it-works"><h3>How it works</h3><p class="d">The 8 steps every applicant follows.</p><span class="go">Read →</span></a>
+    <a class="card" href="#guides"><h3>Guides</h3><p class="d">German levels, CV templates, costs, scholarships and visas.</p><span class="go">Read →</span></a>
+    <a class="card" href="#fees"><h3>Fees</h3><p class="d">How the service fee is agreed.</p><span class="go">Read →</span></a>
+    <a class="card" href="#faq"><h3>FAQ</h3><p class="d">Quick answers to common questions.</p><span class="go">Read →</span></a>
+  </div>
+</div></section>
+<section><div class="w"><div class="cta"><div><h2>Ready to <span class="o">begin?</span></h2><p class="mute" style="margin-top:8px">Cohort 1 applications are open. The form takes about 15 minutes.</p></div><a class="btn" href="#apply">How to apply</a></div></div></section>
+</main>
+
+<!-- ================= ABOUT ================= -->
+<main class="page" id="p-about">
+<div class="ph"><div class="w"><p class="crumb"><a href="#home">Home</a> / About</p><h1>About <span class="o">Safe Journey</span></h1>
+<p class="lead">Safe Journey Program helps people from Africa reach educational, professional, cultural-exchange and development opportunities in Europe, with structured guidance at every stage.</p>
+<div class="toc"><a href="#about-who">Who we are</a><a href="#about-vm">Vision and mission</a><a href="#about-where">Where we work</a><a href="#about-values">Values</a></div></div></div>
+<section id="about-who"><div class="w">
+  <div class="prose"><h2 style="font-size:32px;margin-bottom:14px">Who we are</h2>
+  <p>Safe Journey Program is a guidance, advisory and application-support business. We are starting with South Sudanese young people, students and graduates, wherever they live, who want to pursue opportunities in Germany and other European countries such as Spain and Italy. We plan to open to people from Uganda, Kenya, Rwanda and other African countries later.</p>
+  <p>We bridge the information, preparation and opportunity gaps that often stop capable people from going abroad. We do that through advice, application support, coordination of German language training and connections to relevant institutions and opportunities.</p></div>
+</div></section>
+<section id="about-vm"><div class="w grid g2">
+  <div class="box"><div class="ic">◎</div><h3>Vision</h3><p class="mute">To become a trusted platform connecting Africans to legitimate educational, professional and international opportunities in Europe through accessible guidance, preparation and support.</p></div>
+  <div class="box"><div class="ic">➜</div><h3>Mission</h3><p class="mute">To empower Africans with the knowledge, skills, guidance and connections needed to pursue international opportunities, particularly in Germany and other European countries.</p></div>
+</div></section>
+<section id="about-where"><div class="w">
+  <div class="sec-h"><h2>Where we work</h2><p>Germany is our main operational focus, particularly for university education, Ausbildung, language learning and au pair placements.</p></div>
+  <div class="grid g2">
+    <div class="box"><h3>Open now</h3><ul class="ticks"><li>South Sudanese, wherever they live (Cohort 1)</li></ul><h3 style="margin-top:20px">Coming soon</h3><ul class="ticks"><li>Uganda</li><li>Kenya</li><li>Rwanda</li><li>Other eligible African countries</li></ul><p class="mute" style="margin-top:12px">From one of these countries? <a href="https://forms.gle/Jb7dwrDeg7TqxeLf6" target="_blank" rel="noopener" style="color:var(--or)">Join the waitlist</a> and we will contact you when we open.</p></div>
+    <div class="box"><h3>We guide people to</h3><ul class="ticks"><li>Germany (main focus)</li><li>Spain and Italy</li><li>Other European countries where suitable opportunities exist</li></ul></div>
+  </div>
+</div></section>
+<section id="about-values"><div class="w">
+  <div class="sec-h"><h2>Our approach and values</h2><p>Five principles guide every application we support.</p></div>
+  <div class="grid g3">
+    <div class="box"><h3><span class="o">1.</span> Accessibility</h3><p class="mute">Making international opportunities and reliable guidance easier for Africans to reach.</p></div>
+    <div class="box"><h3><span class="o">2.</span> Transparency</h3><p class="mute">Clear information about eligibility, costs, requirements and realistic outcomes before you commit.</p></div>
+    <div class="box"><h3><span class="o">3.</span> Preparation</h3><p class="mute">Making sure you understand and prepare for the academic, financial, professional and immigration requirements of your pathway.</p></div>
+    <div class="box"><h3><span class="o">4.</span> Opportunity</h3><p class="mute">Connecting motivated people with legitimate opportunities from recognised institutions, organisations and host families.</p></div>
+    <div class="box"><h3><span class="o">5.</span> Integrity and safety</h3><p class="mute">Ethical migration, protection from misleading promises, and your safety first throughout the process.</p></div>
+  </div></div></section>
+</main>
+
+<!-- ================= PROGRAMMES ================= -->
+<main class="page" id="p-programmes">
+<div class="ph"><div class="w"><p class="crumb"><a href="#home">Home</a> / Programmes</p><h1>Our <span class="o">programmes</span></h1>
+<p class="lead">Four pathways to Europe. Compare them below, then open the one that fits you for full details.</p>
+<div class="toc"><a href="#prog-compare">Side-by-side comparison</a><a href="#prog-choose">Which one is right for me?</a></div></div></div>
+<section id="prog-compare"><div class="w">
+  <div class="sec-h"><h2>Side-by-side comparison</h2><p>Typical requirements. Exact rules depend on the country, institution and your situation.</p></div>
+  <div class="tw"><table class="stack"><thead><tr><th>Programme</th><th>Best for</th><th>Language</th><th>Money</th><th>Typical length</th></tr></thead><tbody>
+    <tr><td><b><a href="#university">University</a></b></td><td>School leavers and graduates with strong grades</td><td>German (often B2–C1) or English for English-taught degrees</td><td>Proof of finances, e.g. a German blocked account (€11,904 a year)</td><td>3–4 years (Bachelor's), 1–2 years (Master's)</td></tr>
+    <tr><td><b><a href="#ausbildung">Ausbildung</a></b></td><td>People who want a practical profession and a training salary</td><td>German, usually B1 or higher</td><td>Training salary; top-up proof if it is below the required level</td><td>2–3.5 years</td></tr>
+    <tr><td><b><a href="#conferences">Conferences &amp; Fellowships</a></b></td><td>Students, professionals, leaders, entrepreneurs, researchers</td><td>Usually English</td><td>Fully funded, partly funded or self-funded</td><td>A few days to several months</td></tr>
+    <tr><td><b><a href="#au-pair">Au Pair</a></b></td><td>Young people aged 18–27 who enjoy children</td><td>German A1 or higher</td><td>Room, board and €280 a month pocket money from the host family</td><td>Up to 12 months</td></tr>
+  </tbody></table></div>
+</div></section>
+<section id="prog-choose"><div class="w">
+  <div class="sec-h"><h2>Which one is right for me?</h2></div>
+  <div class="grid g2">
+    <div class="box"><h3>Choose University if…</h3><ul><li>you have finished secondary school or a first degree with good grades</li><li>you can show the required finances or have a scholarship</li><li>you want an internationally recognised degree</li></ul></div>
+    <div class="box"><h3>Choose Ausbildung if…</h3><ul><li>you prefer hands-on work and learning a trade or profession</li><li>you are ready to learn German to at least B1</li><li>you want to earn a training salary while you learn</li></ul></div>
+    <div class="box"><h3>Choose Conferences &amp; Fellowships if…</h3><ul><li>you have ideas, projects, research or leadership experience to share</li><li>you want international exposure and networks</li><li>you are ready to write strong applications</li></ul></div>
+    <div class="box"><h3>Choose Au Pair if…</h3><ul><li>you are 18 to 27 and enjoy caring for children</li><li>you want to learn German and live inside a German family</li><li>you want a first year in Europe before deciding your next step</li></ul></div>
+  </div>
+  <p class="note">Not sure? Apply anyway. In step 3 of our process we help you choose the pathway that suits your circumstances and eligibility.</p>
+</div></section>
+</main>
+
+<!-- ================= UNIVERSITY ================= -->
+<main class="page" id="p-university">
+<div class="ph"><div class="w"><p class="crumb"><a href="#home">Home</a> / <a href="#programmes">Programmes</a> / University</p><h1>University Education Program</h1>
+<p class="lead">Study in Europe. Build your future. We support African students who want a Bachelor's or Master's degree at a recognised European university, particularly in Germany.</p>
+<div class="toc"><a href="#uni-glance">At a glance</a><a href="#uni-who">Who can apply</a><a href="#uni-routes">Routes into a German university</a><a href="#uni-money">Money</a><a href="#uni-how">How we help</a><a href="#uni-docs">Documents</a></div></div></div>
+<section id="uni-glance"><div class="w"><div class="facts">
+  <div class="fact"><b>No tuition</b><span>at most public universities in Germany (some states charge non-EU students)</span></div>
+  <div class="fact"><b>€11,904</b><span>a year in a blocked account is the usual proof of finances</span></div>
+  <div class="fact"><b>B2–C1</b><span>German for German-taught degrees, or English for English-taught ones</span></div>
+  <div class="fact"><b>140 days</b><span>a year of work allowed for students (or 280 half days)</span></div>
+</div></div></section>
+<section id="uni-who"><div class="w grid g2">
+  <div class="box"><h3>Who can apply</h3><ul class="ticks"><li>Students who have completed secondary school and want a Bachelor's degree</li><li>University graduates who want a Master's degree</li><li>People who meet the academic and admission requirements of their chosen university</li><li>Applicants who can show the required finances or qualify for an accepted funding arrangement</li></ul></div>
+  <div class="box t"><h3>Our role</h3><p>To guide you from the first university search through admission, visa preparation and departure.</p></div>
+</div></section>
+<section id="uni-routes"><div class="w">
+  <div class="sec-h"><h2>Routes into a German university</h2><p>Whether you can enter a Bachelor's directly depends on how Germany rates your school certificate.</p></div>
+  <div class="grid g3">
+    <div class="box"><h3>Direct admission</h3><p class="mute">If your school certificate is rated equivalent to the German Abitur, or you have already completed one or two years of university at home, you may apply directly.</p></div>
+    <div class="box"><h3>Studienkolleg</h3><p class="mute">Many African school certificates need a foundation year first. Studienkolleg lasts about two semesters, ends with an assessment exam (Feststellungsprüfung) and usually needs German at about B1–B2 to enter.</p></div>
+    <div class="box"><h3>Master's</h3><p class="mute">With a recognised Bachelor's degree you can apply for a Master's. Many are taught in English and ask for IELTS or TOEFL instead of German.</p></div>
+  </div>
+  <p class="note">Many applications go through uni-assist, a central service that checks international certificates. We help you check your certificate and the right route before you pay any application fees.</p>
+</div></section>
+<section id="uni-money"><div class="w grid g2">
+  <div class="box"><h3>Financial requirements</h3><p>You must show you can meet the financial requirements of your destination country. For Germany this may be a blocked account, a scholarship or another officially accepted proof of financing.</p></div>
+  <div class="box"><h3>Other costs to plan for</h3><ul><li>Semester contribution at the university (often a few hundred euros, usually including a local transport ticket)</li><li>Health insurance</li><li>Visa fee and certified translations</li><li>Flights and the first month's rent deposit</li></ul><p class="mute" style="margin-top:10px">See <a href="#guides" style="color:var(--or)">Guides</a> for scholarships that can help.</p></div>
+</div></section>
+<section id="uni-how"><div class="w">
+  <div class="sec-h"><h2>How we help, step by step</h2></div>
+  <div class="box"><ol class="mini">
+    <li>Initial consultation and assessment of your academic background</li><li>Identifying suitable universities and study programmes</li><li>Guidance on university admission requirements</li><li>Help preparing your application documents</li><li>Guidance through university applications and admission procedures</li><li>Financial preparation, including blocked account requirements in Germany</li><li>Guidance on health insurance, accommodation and other preparations</li><li>Visa application preparation and appointment guidance</li><li>Pre-departure orientation and travel preparation</li></ol></div>
+</div></section>
+<section id="uni-docs"><div class="w">
+  <div class="box"><h3>Documents you will usually need</h3><div class="grid g2" style="gap:6px 30px"><ul class="ticks"><li>Valid passport</li><li>Secondary school certificate and transcripts</li><li>University degree and transcripts (for Master's)</li><li>Certified translations where needed</li></ul><ul class="ticks"><li>Language certificate (German or English)</li><li>CV and motivation letter</li><li>Proof of finances</li><li>Admission letter (for the visa)</li></ul></div></div>
+  <div class="src">Sources: <a href="https://www.auswaertiges-amt.de/en/sperrkonto/388600" target="_blank" rel="noopener">Federal Foreign Office: blocked account</a> · <a href="https://www.daad.org/en/study-research-in-germany/study-in-germany/" target="_blank" rel="noopener">DAAD: Study in Germany</a>. Figures checked December 2026.</div>
+</div></section>
+</main>
+
+<!-- ================= AUSBILDUNG ================= -->
+<main class="page" id="p-ausbildung">
+<div class="ph"><div class="w"><p class="crumb"><a href="#home">Home</a> / <a href="#programmes">Programmes</a> / Ausbildung</p><h1>Vocational Training (Ausbildung)</h1>
+<p class="lead">Learn a profession. Develop your skills. Work towards your future in Germany.</p>
+<div class="toc"><a href="#aus-what">What is Ausbildung</a><a href="#aus-glance">Key requirements</a><a href="#aus-a">Route A</a><a href="#aus-b">Route B</a><a href="#aus-fields">Popular fields</a><a href="#aus-know">Important to know</a></div></div></div>
+<section id="aus-what"><div class="w grid g2">
+  <div class="prose"><h2 style="font-size:32px;margin-bottom:14px">What is Ausbildung?</h2><p>Germany has a dual vocational training system. Trainees combine classes at a vocational school with practical work at a company, and most are paid a monthly training salary from day one.</p><p>Training usually lasts two to three and a half years and ends with a nationally recognised qualification, which opens the door to skilled work in Germany.</p></div>
+  <div class="box t"><h3>Our role</h3><p>To coordinate your German language learning, connect you with relevant training opportunities and prepare you for vocational training in Germany.</p></div>
+</div></section>
+<section id="aus-glance"><div class="w">
+  <div class="sec-h"><h2>Key requirements for the training visa</h2><p>From the German government's official Make it in Germany portal, 2026 figures.</p></div>
+  <div class="facts">
+    <div class="fact"><b>B1</b><span>German level, unless your employer or school has tested you</span></div>
+    <div class="fact"><b>€822 net</b><span>a month training salary counts as enough to live on in company training</span></div>
+    <div class="fact"><b>€959</b><span>a month must be shown for school-based training</span></div>
+    <div class="fact"><b>20 h</b><span>a week of side work is allowed alongside training</span></div>
+  </div>
+  <p class="note">If your training salary is lower than the required amount, you can cover the gap with a blocked account or a formal declaration of commitment from a sponsor.</p>
+</div></section>
+<section id="aus-a"><div class="w grid g2">
+  <div class="box"><h3>Route A: Learn German in Africa, then come to Germany</h3><p class="mute" style="margin-bottom:14px">For people who prefer to finish their German at home before travelling.</p><ol class="mini">
+    <li>Register for the Ausbildung Program</li><li>Assessment of your education and career interests</li><li>Enrol in an online German course</li><li>Structured training with a German tutor</li><li>Prepare towards B2 German</li><li>Prepare for a recognised B2 exam</li><li>Identify suitable Ausbildung opportunities in Germany</li><li>Apply to training institutions and employers</li><li>Training contract, documents and visa preparation</li><li>Pre-departure preparation and travel</li></ol>
+    <p class="note">Goal: arrive linguistically and academically ready to compete for good training places.</p></div>
+  <div class="box" id="aus-b"><h3>Route B: Come to Germany to learn German, then start Ausbildung</h3><p class="mute" style="margin-bottom:14px">For people who already have some German, preferably A2, and want to continue in Germany.</p><ol class="mini">
+    <li>Register for the program</li><li>Assessment of your German level (preferably A2)</li><li>Find a suitable language school in Germany</li><li>Admission and enrolment guidance</li><li>Visa or residence requirements for language learning</li><li>Financial planning for housing and living costs</li><li>Arrive and continue German classes</li><li>Progress to B1 and B2</li><li>Find and apply for Ausbildung places</li><li>Move to the vocational training residence status</li></ol>
+    <p class="note">A language-course visa requires an intensive course of at least 18 lessons a week, proof of finances, and is issued for up to 12 months.</p></div>
+</div></section>
+<section id="aus-fields"><div class="w">
+  <div class="sec-h"><h2>Examples of Ausbildung fields</h2><p>Common areas for vocational training. Available places change by region and year, so we check current openings with you.</p></div>
+  <div class="grid g4">
+    <div class="box"><h3>Care and health</h3><p class="mute">Nursing, elderly care, medical assistance</p></div>
+    <div class="box"><h3>Hospitality</h3><p class="mute">Hotels, restaurants, cooking</p></div>
+    <div class="box"><h3>Technical trades</h3><p class="mute">Electrician, mechatronics, plumbing and heating</p></div>
+    <div class="box"><h3>Logistics and retail</h3><p class="mute">Warehouse logistics, sales, driving</p></div>
+  </div>
+</div></section>
+<section id="aus-know"><div class="w">
+  <div class="box t"><h3>Important to know</h3><p>You must meet the immigration rules for language learning and for any later move into vocational training. A place at a language school does not on its own guarantee an Ausbildung placement or a residence permit.</p><p>There is also a separate visa to look for a training place in Germany. It is for people under 35 with B1 German and a school certificate that gives access to higher education, and needs a blocked account of €1,091 a month (2026). It lasts up to nine months.</p></div>
+  <div class="src">Sources: <a href="https://www.make-it-in-germany.com/en/visa-recognition/visa-types/training" target="_blank" rel="noopener">Make it in Germany: visa for vocational training</a> · <a href="https://www.make-it-in-germany.com/en/visa-recognition/visa-types/other/language-acquisition" target="_blank" rel="noopener">Make it in Germany: visa for language learning</a>. Figures checked December 2026.</div>
+</div></section>
+</main>
+
+<!-- ================= CONFERENCES ================= -->
+<main class="page" id="p-conferences">
+<div class="ph"><div class="w"><p class="crumb"><a href="#home">Home</a> / <a href="#programmes">Programmes</a> / Conferences &amp; Fellowships</p><h1>International Conferences and Fellowships</h1>
+<p class="lead">Your ideas deserve a global platform. We connect African students, graduates, professionals, entrepreneurs, researchers and emerging leaders with conferences, fellowships, youth forums and exchanges across Europe.</p>
+<div class="toc"><a href="#conf-why">Why it matters</a><a href="#conf-who">Who can apply</a><a href="#conf-fund">Funding types</a><a href="#conf-how">How we help</a><a href="#conf-tips">Strong applications</a></div></div></div>
+<section id="conf-why"><div class="w grid g2">
+  <div class="prose"><h2 style="font-size:32px;margin-bottom:14px">Why it matters</h2><p>International organisations, universities, foundations and institutions run events and fellowships that welcome participants from many countries.</p><p>Yet many talented Africans miss them because they lack information, application guidance, a strong professional profile or access to networks. Safe Journey Program closes that gap.</p></div>
+  <div class="box t"><h3>Our role</h3><p>To help talented Africans find international opportunities, strengthen their applications and prepare to take part in global events.</p></div>
+</div></section>
+<section id="conf-who"><div class="w">
+  <div class="sec-h"><h2>Who can apply</h2></div>
+  <div class="grid g3">
+    <div class="box"><h3>Students and graduates</h3><p class="mute">University students and recent graduates with ideas to share.</p></div>
+    <div class="box"><h3>Professionals and leaders</h3><p class="mute">Young professionals, youth leaders and community development practitioners.</p></div>
+    <div class="box"><h3>Builders and researchers</h3><p class="mute">Entrepreneurs, innovators, researchers and people with relevant experience.</p></div>
+  </div>
+</div></section>
+<section id="conf-fund"><div class="w">
+  <div class="sec-h"><h2>Three funding types</h2></div>
+  <div class="grid g3">
+    <div class="box t"><h3>A. Fully funded</h3><p>The organiser covers all or most costs, which may include travel, accommodation, meals and participation.</p></div>
+    <div class="box"><h3>B. Partly funded</h3><p class="mute">The organiser covers selected costs and you pay the rest.</p></div>
+    <div class="box"><h3>C. Self-funded</h3><p class="mute">You pay your own way, subject to eligibility, admission and visa rules.</p></div>
+  </div>
+</div></section>
+<section id="conf-how"><div class="w">
+  <div class="sec-h"><h2>How we help, step by step</h2></div>
+  <div class="box"><ol class="mini">
+    <li>Registration and assessment of your background</li><li>Understanding your interests, experience and professional goals</li><li>Finding relevant conferences, fellowships and forums</li><li>Guidance on eligibility and application requirements</li><li>CV, personal statement and motivation letter support</li><li>Review and improvement of your applications</li><li>Submission and follow-up</li><li>Interview and selection preparation</li><li>Travel documents and visa preparation after selection</li></ol></div>
+  <p class="note">Where agreed, we can also support you with application fees or other application costs. All costs, funding arrangements and refund conditions are explained clearly before you enrol.</p>
+</div></section>
+<section id="conf-tips"><div class="w">
+  <div class="box"><h3>What makes a strong application</h3><div class="grid g2" style="gap:6px 30px"><ul class="ticks"><li>A clear one-page CV focused on impact (see <a href="#g-cv" style="color:var(--or)">CV templates</a>)</li><li>A motivation letter tailored to each opportunity</li><li>Concrete examples of projects or leadership</li></ul><ul class="ticks"><li>Strong references who know your work</li><li>Applying early, well before deadlines</li><li>A valid passport ready before selection</li></ul></div></div>
+</div></section>
+</main>
+
+<!-- ================= AU PAIR ================= -->
+<main class="page" id="p-au-pair">
+<div class="ph"><div class="w"><p class="crumb"><a href="#home">Home</a> / <a href="#programmes">Programmes</a> / Au Pair</p><h1>Au Pair Program</h1>
+<p class="lead">Experience Europe. Learn a language. Discover a new culture. Live with a host family, help with agreed childcare and household tasks, and gain language and cultural experience in return.</p>
+<div class="toc"><a href="#ap-rules">Germany's rules</a><a href="#ap-what">What it involves</a><a href="#ap-how">How we help</a><a href="#ap-after">After your year</a></div></div></div>
+<section id="ap-rules"><div class="w">
+  <div class="sec-h"><h2>Germany's au pair rules</h2><p>Germany is our first destination for this pathway. These are the official German rules.</p></div>
+  <div class="facts">
+    <div class="fact"><b>18–27</b><span>years old</span></div>
+    <div class="fact"><b>A1</b><span>basic German needed</span></div>
+    <div class="fact"><b>30 h</b><span>a week at most, up to 6 hours a day, with one full day off</span></div>
+    <div class="fact"><b>€280</b><span>pocket money a month, plus your own room and free meals</span></div>
+    <div class="fact"><b>€70</b><span>a month from the family towards your German course</span></div>
+    <div class="fact"><b>4 weeks</b><span>paid holiday on a 12-month stay</span></div>
+  </div>
+  <p class="note">The host family pays your health, accident and pregnancy insurance. You usually pay your own travel.</p>
+</div></section>
+<section id="ap-what"><div class="w grid g2">
+  <div class="box"><h3>Who can apply</h3><p class="mute">You must meet the age, language, documentation and other requirements of the destination country and the au pair arrangement.</p><ul class="ticks" style="margin-top:12px"><li>Experience with or genuine interest in children</li><li>Valid passport</li></ul></div>
+  <div class="box t"><h3>Our role</h3><p>To guide you through preparation, matching and documents, while promoting safe, transparent and mutually respectful host-family arrangements.</p></div>
+</div></section>
+<section id="ap-how"><div class="w">
+  <div class="sec-h"><h2>How we help, step by step</h2></div>
+  <div class="box"><ol class="mini">
+    <li>Registration and initial eligibility check</li><li>Guidance on au pair requirements and responsibilities</li><li>Assessment of your language level</li><li>Your CV and au pair profile</li><li>Finding suitable host families</li><li>Support with communication and matching</li><li>Guidance on the au pair agreement and documents</li><li>Visa application and appointment guidance</li><li>Pre-departure orientation</li><li>Arrival and settling in with your host family</li></ol></div>
+</div></section>
+<section id="ap-after"><div class="w">
+  <div class="box t"><h3>After your year</h3><p>An au pair stay lasts up to a year. Many au pairs use it to reach a higher German level and then apply for Ausbildung or university. We can plan that next step with you.</p></div>
+  <div class="src">Source: <a href="https://familienportal.de/familienportal/lebenslagen/ausbildung-beruf/kinderbetreuung/wie-ist-kinderbetreuung-durch-au-pairs-geregelt--124946" target="_blank" rel="noopener">German Federal Family Portal: au pair rules</a>. Checked December 2026.</div>
+</div></section>
+</main>
+
+<!-- ================= HOW IT WORKS ================= -->
+<main class="page" id="p-how-it-works">
+<div class="ph"><div class="w"><p class="crumb"><a href="#home">Home</a> / How it works</p><h1>How it <span class="o">works</span></h1>
+<p class="lead">Whichever pathway you choose, every applicant follows the same structured process.</p>
+<div class="toc"><a href="#hw-steps">The 8 steps</a><a href="#hw-time">How long it takes</a><a href="#hw-ready">Get ready now</a></div></div></div>
+<section id="hw-steps"><div class="w">
+  <ol class="steps">
+    <li><div><h3>Registration</h3><p>Submit your free application through the Safe Journey Program form.</p></div></li>
+    <li><div><h3>Initial assessment</h3><p>Our team reviews your education, experience, financial readiness, language level and intended destination.</p></div></li>
+    <li><div><h3>Programme selection</h3><p>We guide you to the most suitable programme for your circumstances and eligibility.</p></div></li>
+    <li><div><h3>Individual guidance</h3><p>You receive a preparation plan setting out the requirements, documents, costs and expected stages. Before any paid service begins, you read and sign a written agreement.</p></div></li>
+    <li><div><h3>Application and preparation</h3><p>We provide the agreed advice, application preparation, language-learning coordination and opportunity matching.</p></div></li>
+    <li><div><h3>Admission, selection or placement</h3><p>You pursue university admission, a vocational training contract, a conference place or an au pair host family.</p></div></li>
+    <li><div><h3>Visa preparation</h3><p>We guide you on visa requirements and documents for your pathway.</p></div></li>
+    <li><div><h3>Pre-departure preparation</h3><p>Guidance on travel, accommodation, cultural orientation and arrival arrangements.</p></div></li>
+  </ol>
+</div></section>
+<section id="hw-time"><div class="w">
+  <div class="sec-h"><h2>How long it takes</h2><p>Rough planning times. Your own plan in step 4 gives you real dates.</p></div>
+  <div class="tw"><table class="stack"><thead><tr><th>Pathway</th><th>Main time factor</th><th>Plan for</th></tr></thead><tbody>
+    <tr><td>University</td><td>Application deadlines, language level, Studienkolleg if needed</td><td>About 9–18 months before your start date</td></tr>
+    <tr><td>Ausbildung</td><td>Reaching B1–B2 German (about 8–12 weeks per level in intensive classes)</td><td>About 12–24 months from zero German</td></tr>
+    <tr><td>Conferences &amp; Fellowships</td><td>Each opportunity's deadline</td><td>About 3–9 months before the event</td></tr>
+    <tr><td>Au Pair</td><td>Reaching A1 German and finding a family</td><td>About 4–8 months</td></tr>
+  </tbody></table></div>
+</div></section>
+<section id="hw-ready"><div class="w">
+  <div class="box t"><h3>Things you can start today</h3><ul class="ticks"><li>Apply for or renew your passport</li><li>Collect your certificates and transcripts in one folder</li><li>Start learning German, even at A1 (see <a href="#guides" style="color:var(--or)">Guides</a>)</li><li>Write a simple one-page CV (see <a href="#g-cv" style="color:var(--or)">CV templates</a>)</li><li>Think about how you will fund your journey</li></ul></div>
+</div></section>
+</main>
+
+<!-- ================= SERVICES ================= -->
+<main class="page" id="p-services">
+<div class="ph"><div class="w"><p class="crumb"><a href="#home">Home</a> / Services</p><h1>Our <span class="o">services</span></h1>
+<p class="lead">What we provide across our four pathways. The exact services depend on your programme and your needs, and are set out in your agreement.</p></div></div>
+<section><div class="w"><div class="grid g3">
+  <div class="box"><h3>Advice</h3><ul><li>International education and migration opportunity advice</li><li>Programme and destination selection</li><li>Financial preparation guidance</li></ul></div>
+  <div class="box"><h3>Finding opportunities</h3><ul><li>University and vocational training places</li><li>Conferences, fellowships and forums</li><li>Au pair host-family matching</li></ul></div>
+  <div class="box"><h3>Applications</h3><ul><li>Application preparation and document review</li><li>CV and motivation letter development</li><li>Interview preparation</li></ul></div>
+  <div class="box"><h3>Language</h3><ul><li>German learning plan from A1 upwards</li><li>Coordination with tutors and language schools</li><li>Exam preparation guidance</li></ul></div>
+  <div class="box"><h3>Visa and travel</h3><ul><li>Visa documents and application guidance</li><li>Appointment preparation</li><li>Pre-departure orientation</li></ul></div>
+  <div class="box"><h3>Arrival</h3><ul><li>Accommodation guidance</li><li>Cultural orientation</li><li>General information and integration guidance</li></ul></div>
+</div></div></section>
+<section><div class="w">
+  <div class="cta"><div><h2>Free to apply</h2><p class="mute" style="margin-top:8px">The service fee depends on your programme, is agreed with you one-to-one, and is paid only after everything is completed.</p></div><a class="btn ghost" href="#fees">See fees and terms</a></div>
+</div></section>
+</main>
+
+<!-- ================= GUIDES ================= -->
+<main class="page" id="p-guides">
+<div class="ph"><div class="w"><p class="crumb"><a href="#home">Home</a> / Guides</p><h1>Guides and <span class="o">resources</span></h1>
+<p class="lead">Practical information to help you prepare. Prices and rules change, so always confirm with the official source before you pay or apply.</p>
+<div class="toc"><a href="#g-german">Learning German</a><a href="#g-cv">CV templates</a><a href="#g-money">Costs and proof of money</a><a href="#g-schol">Scholarships</a><a href="#g-visa">Visas</a><a href="#g-other">Other routes</a><a href="#g-safe">Stay safe</a></div></div></div>
+<section id="g-german"><div class="w">
+  <div class="sec-h"><h2>Learning German</h2><p>German levels go from A1 (beginner) to C2. Each level takes about 8 weeks in an intensive course or 12 weeks in a standard course.</p></div>
+  <div class="grid g3">
+    <div class="box"><h3>Which level do I need?</h3><ul><li>Au pair: A1</li><li>Ausbildung: usually B1, B2 is better</li><li>German-taught university: B2–C1</li><li>Studienkolleg entry: about B1–B2</li></ul></div>
+    <div class="box"><h3>How long does it take?</h3><p class="mute">Going straight from beginner through A1, A2 and B1 usually takes about 6 to 9 months of steady study. We help you plan your levels around your programme dates.</p></div>
+    <div class="box"><h3>Recognised exams</h3><p class="mute">Visas and applications usually ask for a recognised German language certificate. Check which certificate your institution accepts.</p></div>
+  </div>
+</div></section>
+<section id="g-cv"><div class="w">
+  <div class="sec-h"><h2>CV templates</h2><p>A clear CV is needed for almost every pathway: university, Ausbildung, fellowships and au pair applications.</p></div>
+  <div class="grid g2">
+    <div class="box t"><h3>Europass CV (free, from the European Union)</h3><p>Europass is the EU's official CV format and is well known to employers, universities and organisations across Europe, including Germany. You can build your CV online, choose a design and download it as a PDF.</p><p style="margin-top:16px"><a class="btn" href="https://europass.europa.eu/en/create-europass-cv" target="_blank" rel="noopener">Open Europass CV templates</a></p></div>
+    <div class="box"><h3>CV tips for Europe</h3><ul class="ticks"><li>Keep it to one or two pages</li><li>Put your most recent education and work first</li><li>Show your language levels (A1 to C2)</li><li>Germany: a professional photo and date of birth are common but not required</li><li>Save and send it as a PDF</li></ul></div>
+  </div>
+</div></section>
+<section id="g-money"><div class="w">
+  <div class="sec-h"><h2>Costs and proof of money</h2><p>Germany asks most visitors on long stays to prove they can support themselves. The amounts for each pathway are on its programme page.</p></div>
+    <p class="note">A blocked account (Sperrkonto) holds your money in Germany and releases a fixed amount each month. A formal declaration of commitment from a sponsor in Germany, or a scholarship, can also be accepted.</p>
+</div></section>
+<section id="g-schol"><div class="w">
+  <div class="sec-h"><h2>Scholarships worth knowing</h2></div>
+  <div class="grid g2">
+    <div class="box"><h3>DAAD</h3><p class="mute">The German Academic Exchange Service offers many scholarships. Its University Summer Course grant pays for a 3–4 week German course at a German university (€1,309 for students from the poorest countries, plus travel and insurance). You must have completed 2 years of university, still be enrolled, and already hold a German certificate. The deadline is usually 1 December for the following summer.</p></div>
+    <div class="box"><h3>KAAD</h3><p class="mute">The Catholic Academic Exchange Service funds Master's, PhD and research stays in Germany for graduates with work experience who are active in a church. It can include up to 6 months of German in Germany as part of a full scholarship. Applicants usually come through Catholic partner committees, and applying is free.</p></div>
+  </div>
+  <p class="note">Scholarships are awarded by the funders themselves. We can coach you on the application, but no one can promise you a scholarship.</p>
+</div></section>
+<section id="g-visa"><div class="w">
+  <div class="sec-h"><h2>Visas in brief</h2><p>Almost every pathway needs a national (long-stay) visa. South Sudanese applicants apply at the German Embassy in Kampala, which handles visas for South Sudan. Book your appointment early, because waiting times can be long.</p></div>
+  </div></section>
+<section id="g-other"><div class="w">
+  <div class="box t"><h3>Another route: German federal volunteer service</h3><p>The Bundesfreiwilligendienst (BFD) lets people of any nationality volunteer for 6 to 24 months at a German hospital, school, care home, sports club or similar. Volunteers get pocket money (up to €676 a month in 2026), usually free housing, full insurance and free seminars. Most hosts expect German at A1 to B1. Places usually start in August or September, so apply about a year ahead.</p></div>
+</div></section>
+<section id="g-safe"><div class="w">
+  <div class="box"><h3>Stay safe: warning signs of a scam</h3><ul class="ticks"><li>Someone guarantees you a visa, admission or job</li><li>You are asked to pay large fees upfront with no written agreement</li><li>An offer asks you to travel on a tourist visa and "fix it later"</li><li>No one can show you the name of a real school, employer or host family</li><li>You are told to hand over your passport to an agent</li></ul><p class="mute" style="margin-top:12px">At Safe Journey, applying is free, everything is agreed in writing first, and we never promise outcomes that only authorities can decide.</p></div>
+  <div class="src">Sources:<ul>
+    <li><a href="https://www.auswaertiges-amt.de/en/sperrkonto/388600" target="_blank" rel="noopener">Federal Foreign Office: blocked account</a></li>
+    <li><a href="https://www.make-it-in-germany.com/en/visa-recognition/visa-types/training" target="_blank" rel="noopener">Make it in Germany: vocational training visa</a> and <a href="https://www.make-it-in-germany.com/en/visa-recognition/visa-types/other/language-acquisition" target="_blank" rel="noopener">language course visa</a></li>
+    <li><a href="https://www.daad.de/go/en/stipa50035295" target="_blank" rel="noopener">DAAD University Summer Course grant</a> · <a href="https://www.kaad.de/en/stipendien/stipendienprogramm-1" target="_blank" rel="noopener">KAAD Programme 1</a></li>
+    <li><a href="https://www.bundesfreiwilligendienst.de/" target="_blank" rel="noopener">Bundesfreiwilligendienst</a> · <a href="https://familienportal.de/familienportal/lebenslagen/ausbildung-beruf/kinderbetreuung/wie-ist-kinderbetreuung-durch-au-pairs-geregelt--124946" target="_blank" rel="noopener">Family Portal: au pairs</a></li>
+  </ul>Checked December 2026.</div>
+</div></section>
+</main>
+
+<!-- ================= FEES ================= -->
+<main class="page" id="p-fees">
+<div class="ph"><div class="w"><p class="crumb"><a href="#home">Home</a> / Fees and terms</p><h1>Fees and <span class="o">terms</span></h1>
+<p class="lead">No fixed prices. Your fee depends on your programme, is agreed with you one-to-one, and is written into an agreement before we begin.</p></div></div>
+<section><div class="w grid g2">
+  <div class="box"><h3>How our fee works</h3><ol class="mini"><li>You apply for free.</li><li>We assess your profile and agree the right pathway with you.</li><li>We meet one-to-one to discuss your programme and agree the fee. There is no fixed price, because it depends on the pathway you choose.</li><li>You receive a written agreement listing the services, the agreed fee and the conditions.</li><li>You read it, ask questions, and sign only if you agree.</li><li>We deliver the agreed services.</li><li>You pay the service fee after everything is completed.</li></ol></div>
+  <div class="box"><h3>Costs you pay to others</h3><p class="mute">Some costs go directly to official bodies or providers, not to us. Your preparation plan lists them, for example:</p><ul style="margin-top:10px"><li>Passport and visa fees</li><li>Certified translations</li><li>University or application fees</li><li>Blocked account and insurance</li><li>Flights</li></ul></div>
+</div></section>
+<section><div class="w">
+  <div class="box t"><h3>Important program disclaimer</h3>
+    <p>Safe Journey Program operates as a guidance, advisory and application-support business. It does not issue visas, university admission letters, Ausbildung contracts, fellowship awards or host-family agreements.</p>
+    <p>All admissions, selections, placements and visa decisions remain the responsibility of the relevant universities, employers, conference organisers, host families and immigration authorities.</p>
+    <p>Taking part in a Safe Journey Program pathway does not guarantee admission, funding, employment, placement or visa approval.</p>
+    <p>All services comply with the applicable laws and regulations of the destination countries.</p></div>
+</div></section>
+</main>
+
+<!-- ================= FAQ ================= -->
+<main class="page" id="p-faq">
+<div class="ph"><div class="w"><p class="crumb"><a href="#home">Home</a> / FAQ</p><h1>Frequently asked <span class="o">questions</span></h1>
+<p class="lead">Can't find your answer? Apply and ask us during your free assessment.</p></div></div>
+<section><div class="w" style="max-width:900px" id="faqs"></div></section>
+</main>
+
+<!-- ================= APPLY ================= -->
+<main class="page on" id="p-apply">
+<div class="ph"><div class="w"><p class="crumb"><a href="#home">Home</a> / Apply</p><h1>Apply for <span class="o">Cohort 1</span></h1>
+<p class="lead">The application is free and takes about 15 minutes. Our team reviews every application and contacts you about the next step.</p>
+<p class="note" style="max-width:760px">Cohort 1 is open to South Sudanese applicants wherever they live, including in Uganda, Kenya or Rwanda. If you are from another country, please <a href="https://forms.gle/Jb7dwrDeg7TqxeLf6" target="_blank" rel="noopener" style="color:var(--or)">join the waitlist</a> instead.</p></div></div>
+<section><div class="w"><div class="cta"><div><h2>Ready? It's free to apply.</h2><p class="mute" style="margin-top:8px">The form opens in Google Forms.</p></div><a class="btn" href="https://forms.gle/1Qmor64VVZiJixF19" target="_blank" rel="noopener">Open the application form <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></section>
+<section><div class="w grid g2">
+  <div class="box"><h3>Before you start, have ready</h3><ul class="ticks"><li>Your contact details, including WhatsApp</li><li>Your highest education level, school and grades</li><li>Which countries and programmes interest you</li><li>Your English and German level, and any test scores</li><li>Your passport status</li><li><span>A CV, if you have one. You can make one with the free <a href="https://europass.europa.eu/en/create-europass-cv" target="_blank" rel="noopener" style="color:var(--or)">Europass CV templates</a></span></li><li>A rough idea of how you will fund your journey</li></ul></div>
+  <div class="box t"><h3>The form covers 8 short sections</h3><ol class="mini"><li>Contact details and location</li><li>Education</li><li>Destination and programme</li><li>Languages</li><li>Passport</li><li>Funding</li><li>About you</li><li>Consent and data protection</li></ol></div>
+</div></section>
+</main>
+
+<footer><div class="w">
+  <div class="fg">
+    <div><a class="brand" href="#home" style="margin-bottom:12px;display:inline-flex"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M2 16l20-8-6 12-3-5z"/><path d="M13 15l-4 5v-7"/></svg></i>Safe Journey</a><p class="mute" style="font-size:15px;max-width:340px">Connecting Africa to Europe with honest guidance, preparation and support.</p></div>
+    <div><h4>Programmes</h4><ul><li><a href="#university">University</a></li><li><a href="#ausbildung">Ausbildung</a></li><li><a href="#conferences">Conferences &amp; Fellowships</a></li><li><a href="#au-pair">Au Pair</a></li></ul></div>
+    <div><h4>Learn</h4><ul><li><a href="#how-it-works">How it works</a></li><li><a href="#services">Services</a></li><li><a href="#guides">Guides</a></li><li><a href="#faq">FAQ</a></li><li><a href="#g-cv">CV templates</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#fees">Fees and terms</a></li><li><a href="#apply">Apply</a></li></ul></div>
+  </div>
+  <div class="fb"><span id="copy">© 2026 Safe Journey Program</span><span>Connecting Africa to Europe</span></div>
+</div></footer>
+<button class="top-b" id="tb" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 15l6-6 6 6"/></svg></button>
+
+<script>
+{
+const P=[["university","University","Study in Europe. Build your future.","Bachelor's and Master's degrees at recognised European universities, especially in Germany.",'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5"/>'],
+["ausbildung","Ausbildung","Learn a profession in Germany.","Paid vocational training that combines school with real work. Two routes to get there.",'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/>'],
+["conferences","Conferences & Fellowships","Your ideas deserve a global platform.","Conferences, fellowships, youth forums and exchanges across Europe.",'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'],
+["au-pair","Au Pair","Experience Europe. Learn a language.","Live with a host family in Germany for up to a year, aged 18 to 27.",'<path d="M3 11l9-7 9 7v9H3z"/><path d="M10 20v-6h4v6"/>']];
+const esc=s=>s.replace(/&/g,'&amp;');
+const cards=P.map(p=>`<a class="card" href="#${p[0]}"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p[4]}</svg></div><h3>${esc(p[1])}</h3><p class="tag">${p[2]}</p><p class="d">${p[3]}</p><span class="go">Learn more →</span></a>`).join('');
+document.querySelectorAll('[data-cards]').forEach(e=>e.innerHTML=cards);
+const F=[["Is it really free to apply?","Yes. Applying is free. A service fee is charged only after everything is completed, and only under a written agreement that you sign before any paid work begins."],
+["How much is the service fee?","There is no fixed price. The fee depends on the programme you apply for. We agree it with you in a one-to-one conversation and write it into your agreement. You pay it only after everything is completed."],
+["Can you guarantee me a visa or a place?","No. Nobody honest can. Visas, admissions, training contracts, fellowships and host-family agreements are decided by the institutions and authorities concerned. We help you prepare the strongest possible application."],
+["Is my personal information safe?","We use your details only to assess and support your application and never share them without your permission. The application form explains how your data is handled."]];
+document.getElementById('faqs').innerHTML=F.map(f=>`<details class="q" name="faq"><summary>${f[0]}</summary><div>${f[1]}</div></details>`).join('');
+document.querySelectorAll('#faqs details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('#faqs details[open]').forEach(o=>{if(o!==d)o.open=false})}));
+const pages=[...document.querySelectorAll('.page')].map(p=>p.id.slice(2));
+const progs=P.map(p=>p[0]).concat('programmes');
+const nav=document.getElementById('nav'),mb=document.getElementById('mb'),dd=document.getElementById('dd'),ddb=dd.querySelector('.dd-a'),tb=document.getElementById('tb');
+const closeMenus=()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded','false');dd.classList.remove('open');ddb.setAttribute('aria-expanded','false')};
+const pageOf=h=>{if(pages.includes(h))return[h,null];const el=document.getElementById(h);const pg=el&&el.closest('.page');return pg?[pg.id.slice(2),h]:['home',null]};
+const PATHS=!!document.querySelector('meta[name="sjp-paths"]')&&/^https?:$/.test(location.protocol);
+const pathOf=pg=>pg==='home'?'/':(P.some(p=>p[0]===pg)?'/programmes/'+pg:'/'+pg);
+const urlOf=h=>{const[pg,anchor]=pageOf(h||'home');return pathOf(pg)+(anchor?'#'+anchor:'')};
+const fixLinks=()=>{if(!PATHS)return;document.querySelectorAll('a[href^="#"]').forEach(a=>{const h=decodeURIComponent(a.getAttribute('href').slice(1));if(h)a.setAttribute('href',urlOf(h))})};
+const route=()=>{if(!PATHS)return[decodeURIComponent(location.hash.slice(1))||'home',false];
+ const seg=location.pathname.replace(/\/+$/,'').split('/').filter(Boolean);const last=seg.length?decodeURIComponent(seg[seg.length-1]):'home';const hash=decodeURIComponent(location.hash.slice(1));
+ if(last==='home'&&hash){const u=urlOf(hash);if(u!==location.pathname+location.hash)history.replaceState(null,'',u);return[hash,true]}
+ const pg=pages.includes(last)?last:'home';const canon=pathOf(pg)+(hash?'#'+hash:'');if(canon!==location.pathname+location.hash)history.replaceState(null,'',canon);
+ return[hash&&document.getElementById(hash)?hash:pg,false]};
+const go=()=>{const[h]=route();const[pg,anchor]=pageOf(h);
+ document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+pg));
+ nav.querySelectorAll('a[data-g]').forEach(a=>a.classList.toggle('on',a.dataset.g===pg));
+ dd.classList.toggle('on',progs.includes(pg));
+ closeMenus();
+ if(anchor){requestAnimationFrame(()=>document.getElementById(anchor).scrollIntoView())}else scrollTo(0,0);
+ const t=document.querySelector('#p-'+pg+' h1');document.title=(pg==='home'?'':t.textContent+' · ')+'Safe Journey Program'};
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+ddb.addEventListener('click',e=>{e.stopPropagation();const o=dd.classList.toggle('open');ddb.setAttribute('aria-expanded',o)});
+document.addEventListener('click',e=>{if(!dd.contains(e.target)){dd.classList.remove('open');ddb.setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()});
+addEventListener('scroll',()=>tb.classList.toggle('show',scrollY>700),{passive:true});
+tb.addEventListener('click',()=>scrollTo({top:0}));
+document.querySelectorAll('a.brand').forEach(a=>a.addEventListener('click',e=>{if(document.getElementById('p-home').classList.contains('on')&&!(location.hash&&location.hash!=='#home')){e.preventDefault();e.stopPropagation();closeMenus();if(PATHS&&location.hash)history.replaceState(null,'','/');scrollTo({top:0,behavior:'smooth'})}}));
+if(PATHS){document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank')return;const u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();if(u.pathname+u.hash!==location.pathname+location.hash)history.pushState(null,'',u.pathname+u.hash);go();dispatchEvent(new Event('sjp-route'))});addEventListener('popstate',()=>{go();dispatchEvent(new Event('sjp-route'))});window.SJPfix=fixLinks}
+else addEventListener('hashchange',go);
+go();
+}
+</script>
+<script src="/i18n-data.js"></script>
+<script>
+{
+const D=window.SJP_D||{};
+const BLOCK=new Set(['DIV','P','UL','OL','LI','H1','H2','H3','H4','TABLE','THEAD','TBODY','TR','TD','TH','SECTION','MAIN','HEADER','FOOTER','NAV','DETAILS','SUMMARY','ARTICLE','SELECT','SCRIPT','STYLE','LABEL','DIALOG']);
+const norm=s=>s.replace(/\s+/g,' ').trim();
+const units=[];
+const walk=el=>{if(el.closest('script,style,select,#lang,#ld'))return;
+ const kids=[...el.children];const hasBlock=el.querySelector([...BLOCK].join(','));
+ const directText=[...el.childNodes].some(n=>n.nodeType===3&&n.nodeValue.trim());
+ if(!hasBlock&&directText){
+  if(el.tagName==='svg'||el.closest('svg')){return}
+  if(el.querySelector('svg')){const tn=[];const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=tw.nextNode()){if(n.nodeValue.trim()&&!n.parentNode.closest('svg'))tn.push([n,n.nodeValue])}tn.forEach(([n,v])=>units.push({t:n,o:v,k:norm(v)}));}
+  else units.push({e:el,o:el.innerHTML,k:norm(el.innerHTML)});
+  return}
+ kids.forEach(walk)};
+walk(document.body);
+document.querySelectorAll('svg text').forEach(n=>units.push({e:n,o:n.innerHTML,k:norm(n.textContent),svg:1}));
+document.querySelectorAll('body *').forEach(el=>{if(el.querySelector([...BLOCK].join(','))&&!el.closest('script,style,select,svg'))[...el.childNodes].forEach(n=>{if(n.nodeType===3&&n.nodeValue.trim())units.push({t:n,o:n.nodeValue,k:norm(n.nodeValue)})})});
+const sel=document.getElementById('lang'),lb=[...sel.querySelectorAll('button')],ld=document.getElementById('ld'),ldb=ld.querySelector('.ld-b'),lcur=document.getElementById('lcur');
+const ldClose=()=>{ld.classList.remove('open');ldb.setAttribute('aria-expanded','false')};
+ldb.addEventListener('click',e=>{e.stopPropagation();const o=ld.classList.toggle('open');ldb.setAttribute('aria-expanded',o)});
+document.addEventListener('click',e=>{if(!ld.contains(e.target))ldClose()});document.addEventListener('keydown',e=>{if(e.key==='Escape')ldClose()});
+const apply=l=>{const d=l==='en'?{}:(D[l]||{});const miss=[];
+ document.querySelectorAll('.stack td[data-l]').forEach(c=>c.removeAttribute('data-l'));
+ units.forEach(u=>{const v=d[u.k];if(l!=='en'&&v==null)miss.push(u.k);
+  if(u.t){const a=u.o.match(/^\s*/)[0],b=u.o.match(/\s*$/)[0];u.t.nodeValue=v==null?u.o:a+v+b}
+  else if(u.svg)u.e.textContent=v==null?u.o:v;
+  else u.e.innerHTML=v==null?u.o:v});
+ {const c=document.getElementById('copy');c.textContent=c.textContent.replace(/\d{4}/,new Date().getFullYear())}document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';lb.forEach(b=>{const on=b.dataset.l===l;b.classList.toggle('on',on);b.setAttribute('aria-current',on)});const fb=sel.querySelector('[data-l="'+l+'"] .fl');lcur.innerHTML=fb.outerHTML.replace(/fg([bt])/g,'fg$12')+l.toUpperCase();ldClose();try{localStorage.setItem('sjp-lang',l)}catch(e){}
+ const pg=document.querySelector('.page.on');const h=pg&&pg.id!=='p-home'&&pg.querySelector('h1');document.title=(h?h.textContent+' · ':'')+'Safe Journey Program';if(window.SJPfix)SJPfix()};
+lb.forEach(b=>b.addEventListener('click',()=>apply(b.dataset.l)));
+const retitle=()=>{const l=document.documentElement.lang;if(l!=='en'){const pg=document.querySelector('.page.on');const h=pg&&pg.id!=='p-home'&&pg.querySelector('h1');document.title=(h?h.textContent+' · ':'')+'Safe Journey Program'}};addEventListener('hashchange',retitle);addEventListener('sjp-route',retitle);
+let saved='en';try{saved=localStorage.getItem('sjp-lang')||'en'}catch(e){}
+if(!['en','rw','sw','fr','de','ar'].includes(saved))saved='en';
+apply(saved);
+}
+</script>
+
+</body>
+</html>

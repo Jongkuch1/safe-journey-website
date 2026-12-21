@@ -18,3 +18,14 @@ python3 -m http.server 8000
 ## Hosting
 
 Any static host works, for example Cloudflare Pages, GitHub Pages or Netlify. Point it at the repository root; there is no build command.
+
+## Clean addresses
+
+Pages live at clean addresses such as `/about` and `/programmes/ausbildung`.
+`build_deploy.py` builds them from the single master `index.html` (which uses `#page`
+links and also runs as a preview elsewhere):
+
+    python3 build_deploy.py path/to/master/index.html .
+
+It writes one `index.html` per page folder, `404.html`, the shared translations in
+`i18n-data.js`, `sitemap.xml` and `robots.txt`. Old `/#page` links redirect to the new addresses.
