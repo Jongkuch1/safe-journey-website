@@ -70,7 +70,9 @@ index.html              built home page (generated)
 about/ apply/ faq/ ...  one folder per page, each with an index.html (generated)
 programmes/             comparison page plus one folder per programme (generated)
 404.html                shown for unknown addresses (generated)
+about/team/ ...         one folder per page section, a copy of its page (generated)
 i18n-data.js            translations, shared by every page (generated)
+img/                    photos taken out of the master (generated)
 sitemap.xml, robots.txt for search engines (generated)
 build_deploy.py         the script that writes all the files above
 docs/screenshots/       images used in this README
@@ -105,9 +107,11 @@ It should print `built 14 pages`. The script does this:
 1. Moves the translation dictionary out of the master into `i18n-data.js`, so visitors download it once.
 2. Writes one HTML file per page. Every file holds the full site, but opens on its own page with its own title and canonical link.
 3. Adds a `sjp-paths` meta tag, which tells the page script to use clean addresses like `/about` instead of `#about`.
-4. Writes `404.html`, `sitemap.xml` and `robots.txt`.
+4. Writes a folder for each page section, so `/about/team` opens the About page at the team. Addresses never contain a `#`.
+5. Saves the photos embedded in the master as files in `img/`.
+6. Writes `404.html`, `sitemap.xml` and `robots.txt`.
 
-After the first load, moving between pages happens in the browser with no full reload. Old links such as `/#about` are sent to the new address.
+After the first load, moving between pages happens in the browser with no full reload. Old links such as `/#about` or `/about#about-team` are sent to the new address.
 
 ## Change the content
 
@@ -118,6 +122,8 @@ After the first load, moving between pages happens in the browser with no full r
 5. Commit everything and push to `main`.
 
 To add a page, add a `<main class="page" id="p-name">` block with an `<h1>` to the master and link to it with `#name`. The build picks it up and creates `/name`. A new page under `/programmes/` also has to be added to `progs` in `build_deploy.py` and to the programme list in the master's script.
+
+To add a section with its own address, give it an `id` and add that `id` with its address name to the `SECTIONS` table in the master's script. The build stops with a message if one is missing.
 
 If the site moves to a new domain, change `SITE` at the top of `build_deploy.py` and build again. The canonical links and sitemap use it.
 
