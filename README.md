@@ -28,7 +28,7 @@ Visitors can compare the four programmes, see what each one asks for, read pract
 
 Main features:
 
-- 13 pages, each with its own address and browser title
+- 14 pages, each with its own address and browser title
 - Six languages, including Arabic with a right-to-left layout
 - Layouts for phones, tablets and computers
 - A programme comparison table that turns into stacked rows on small screens
@@ -43,7 +43,7 @@ Main features:
 | Address | What is on it |
 | --- | --- |
 | `/` | Introduction, the four pathways and quick links |
-| `/about` | Who SJP is, vision and mission, where it works, values |
+| `/about` | Who SJP is, vision and mission, where it works, values, the team |
 | `/programmes` | Side-by-side comparison and help choosing |
 | `/programmes/university` | Bachelor's and Master's routes, documents and money |
 | `/programmes/ausbildung` | Vocational training, visa requirements and example fields |
@@ -53,6 +53,7 @@ Main features:
 | `/services` | What SJP provides |
 | `/guides` | Learning German, CV templates, costs, scholarships, visas, staying safe |
 | `/fees` | How the fee is agreed, plus the disclaimer |
+| `/privacy` | What information SJP collects, how it is used and how long it is kept |
 | `/faq` | Four common questions |
 | `/apply` | What to prepare, the application form and the waitlist |
 
@@ -99,7 +100,7 @@ To build:
 python3 build_deploy.py path/to/master/index.html .
 ```
 
-It should print `built 13 pages`. The script does this:
+It should print `built 14 pages`. The script does this:
 
 1. Moves the translation dictionary out of the master into `i18n-data.js`, so visitors download it once.
 2. Writes one HTML file per page. Every file holds the full site, but opens on its own page with its own title and canonical link.
