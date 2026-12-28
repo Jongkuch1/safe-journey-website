@@ -189,6 +189,7 @@ div.ph-t{display:grid;place-items:center;background:var(--or);border-color:var(-
 .toc{align-items:center}.toc-l{flex-basis:100%;font-size:15px;font-weight:600;color:#dceaf6}
 .skip{position:absolute;inset-inline-start:12px;top:-80px;z-index:40;background:#fff;color:var(--or);border:0;border-radius:10px;padding:12px 18px;font:600 16px "Josefin Sans",sans-serif}.skip:focus{top:12px}
 h1:focus{outline:none}
+.fh{font-size:24px;margin:36px 0 14px}.fh:first-child{margin-top:0}details.q a{color:var(--or);font-weight:600}
 .help{margin-top:16px;font-size:16px;color:var(--mute)}.help a,.lm{color:var(--or);font-weight:600}.lm{display:inline-flex;align-items:center;min-height:44px;margin-top:8px}
 .more{margin-top:14px}.more summary{display:none}
 .ch{display:flex;flex-direction:column;align-items:flex-start}.ch p{flex:1}.ch .btn{margin:20px 0 10px}.ch small{color:var(--mute);font-size:15px}
@@ -665,11 +666,27 @@ const P=[["university","University","Study in Europe. Build your future.","Bache
 const esc=s=>s.replace(/&/g,'&amp;');
 const cards=P.map(p=>`<a class="card" href="#${p[0]}"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p[4]}</svg></div><h3>${esc(p[1])}</h3><p class="tag">${p[2]}</p><p class="d">${p[3]}</p><span class="go">Learn more →</span></a>`).join('');
 document.querySelectorAll('[data-cards]').forEach(e=>e.innerHTML=cards);
-const F=[["Is it really free to apply?","Yes. Applying to Safe Journey is free. If we take you on, you sign a contract before we start any application to a university, employer, conference or host family. The service fee in that contract is paid only after everything is completed."],
-["How much is the service fee?","There is no fixed price. The fee depends on the programme you apply for. We agree it with you in a one-to-one conversation and write it into your agreement. You pay it only after everything is completed."],
-["Can you guarantee me a visa or a place?","No. Nobody honest can. Visas, admissions, training contracts, fellowships and host-family agreements are decided by the institutions and authorities concerned. We help you prepare the strongest possible application."],
-["Is my personal information safe?","We use your details only to assess and support your application and never share them without your permission. Our <a href=\"#privacy\">privacy page</a> explains the rest."]];
-document.getElementById('faqs').innerHTML=F.map(f=>`<details class="q" name="faq"><summary>${f[0]}</summary><div>${f[1]}</div></details>`).join('');
+const F=[
+["Applying",[
+["Who can apply for Cohort 1?", "South Sudanese nationals, wherever they live. If you are from another country, <a href=\"#apply\">join the waitlist</a>."],
+["What do I need before I apply?", "About 15 minutes and a few details, such as your education, languages and passport status. The <a href=\"#apply\">Apply page</a> has the full list."],
+["What happens after I apply?", "Our team reviews your application and contacts you about the next step. <a href=\"#how-it-works\">See all 8 steps</a>."],
+["Do I need a CV to apply?", "No, but send one if you have it. You can make one for free with the <a href=\"#g-cv\">CV templates</a> in our guides."]]],
+["Money",[
+["Is it really free to apply?", "Yes. Applying to Safe Journey is free. If we take you on, you sign a contract before we start any application to a university, employer, conference or host family. The service fee in that contract is paid only after everything is completed."],
+["How much is the service fee?", "There is no fixed price. The fee depends on the programme you apply for. We agree it with you in a one-to-one conversation and write it into your agreement. You pay it only after everything is completed."],
+["What other costs should I plan for?", "Some costs go to official bodies and providers, not to us, such as visa fees, certified translations, insurance and flights. <a href=\"#fees\">See the list</a>."],
+["Can you help me get a scholarship?", "We can coach you on the application, but the funders decide who gets one. <a href=\"#g-schol\">See scholarships worth knowing</a>."]]],
+["Programmes and language",[
+["I don't know which programme to choose. Can I still apply?", "Yes. We help you choose after we have assessed your application. You can also <a href=\"#prog-choose\">see which one may suit you</a>."],
+["Do I need to speak German?", "It depends on the programme. Au pair starts at A1 and Ausbildung usually needs B1. Conferences and some university degrees are in English. We help you plan your German from A1 upwards. <a href=\"#g-german\">See the levels</a>."],
+["How long does it all take?", "From a few months for a conference to about two years for Ausbildung if you start with no German. <a href=\"#hw-time\">See the times for each programme</a>."]]],
+["Visas and safety",[
+["Can you guarantee me a visa or a place?", "No. Nobody honest can. Visas, admissions, training contracts, fellowships and host-family agreements are decided by the institutions and authorities concerned. We help you prepare the strongest possible application."],
+["Where do I apply for a German visa?", "South Sudanese applicants apply at the German Embassy in Kampala. Book early, because waiting times can be long. <a href=\"#g-visa\">Read about visas</a>."],
+["How can I tell if an offer is a scam?", "Be careful if someone guarantees you a visa, asks for large fees with no written agreement or wants to keep your passport. <a href=\"#g-safe\">See all the warning signs</a>."],
+["Is my personal information safe?", "We use your details only to assess and support your application and never share them without your permission. Our <a href=\"#privacy\">privacy page</a> explains the rest."]]]];
+document.getElementById('faqs').innerHTML=F.map(([h,qs])=>`<h2 class="fh">${h}</h2>`+qs.map(f=>`<details class="q" name="faq"><summary>${f[0]}</summary><div>${f[1]}</div></details>`).join('')).join('');
 document.querySelectorAll('#faqs details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('#faqs details[open]').forEach(o=>{if(o!==d)o.open=false})}));
 const pages=[...document.querySelectorAll('.page')].map(p=>p.id.slice(2));
 const progs=P.map(p=>p[0]).concat('programmes');

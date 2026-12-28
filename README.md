@@ -55,7 +55,7 @@ Main features:
 | `/guides` | Learning German, CV templates, costs, scholarships, visas, staying safe |
 | `/fees` | How the fee is agreed, plus the disclaimer |
 | `/privacy` | What information SJP collects, how it is used and how long it is kept |
-| `/faq` | Four common questions |
+| `/faq` | Common questions in four groups: applying, money, programmes and language, visas and safety |
 | `/apply` | The application form, the waitlist and what to prepare |
 
 Unknown addresses get `404.html`, which shows the home page.
