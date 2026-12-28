@@ -19,7 +19,7 @@ to clean addresses, plus its own <title> and canonical link.
 """
 import base64, hashlib, json, os, re, sys
 
-SITE = 'https://safe-journey-program.onrender.com'
+SITE = 'https://safejourneyprogram.com'
 src, out = sys.argv[1], sys.argv[2]
 s = open(src, encoding='utf-8').read()
 

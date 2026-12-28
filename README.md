@@ -2,7 +2,7 @@
 
 The website of the Safe Journey Program (SJP), a guidance and application-support business connecting Africa and Europe. SJP helps people prepare for university, vocational training (Ausbildung), conferences and fellowships, and au pair stays, mainly in Germany.
 
-Live site: https://safe-journey-program.onrender.com
+Live site: https://safejourneyprogram.com
 
 ![Home page](docs/screenshots/home.png)
 
