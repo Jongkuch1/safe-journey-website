@@ -231,6 +231,7 @@ footer ul{gap:0}footer li a{display:inline-block;padding:7px 0}
 .up{position:relative;display:inline-flex;margin-top:10px}.up input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
 .up span{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1.5px dashed var(--or);border-radius:12px;color:var(--or);font-weight:600}.up:hover span{background:var(--tint)}.up input:focus-visible+span{outline:3px solid #8cc3f0;outline-offset:2px}
 .fl-l{list-style:none;margin:0;padding:0}.fl-l li{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:8px;padding:6px 6px 6px 14px;border-radius:12px;background:var(--tint)}.fl-l bdi{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fl-l small{flex:none;margin-inline-start:auto;color:var(--mute);font-size:14px}@media(max-width:560px){.fl-l li{flex-wrap:wrap;gap:0 12px}.fl-l bdi{flex:1 1 100%;padding-top:8px}.fl-l small{flex:1;margin:0}}
 .fl-l button{flex:none;min-height:44px;padding:0 12px;border:0;background:none;color:var(--or);font:600 16px "Josefin Sans",sans-serif;text-decoration:underline;cursor:pointer}
 .af-b{display:flex;gap:12px;margin-top:34px;align-items:center}.af-b .nx{margin-inline-start:auto}.af .btn[disabled]{opacity:.6;cursor:default}
 .af-m{margin-top:18px}.af-m:empty{display:none}.af-m.bad{border-color:#b42318;background:#fdf1f0}.af-m a{color:var(--or);font-weight:600}
@@ -640,7 +641,7 @@ footer ul{gap:0}footer li a{display:inline-block;padding:7px 0}
   <div class="box"><h3>What we collect</h3><ul class="ticks"><li>Your name, contact details and where you live</li><li>Your education, languages and passport status</li><li>The programme you want and how you plan to fund it</li><li>Your certificate and transcripts, if you upload them</li><li>If we work together, the documents your applications need</li></ul></div>
   <div class="box"><h3>How we use it</h3><ul class="ticks"><li>To assess your application</li><li>To contact you by WhatsApp, phone or email about the program</li><li>To prepare the applications named in your contract</li><li>To tell people on the waitlist when their country opens</li></ul></div>
   <div class="box"><h3>Who sees it</h3><p>Only the Safe Journey team. We never sell your information, and we do not share it with universities, employers, agents or anyone else without your written permission.</p><p>Your application and documents are stored in our private Google account. The waitlist uses Google Forms.</p></div>
-  <div class="box"><h3>How long we keep it</h3><p>If you are not selected, we delete your information within 12 months, unless you ask us to keep you informed about future cohorts.</p><p>If you are selected, we keep it while we support you.</p></div>
+  <div class="box"><h3>How long we keep it</h3><p>If you are not selected, we delete your information within 12 months, unless you ask us to keep you informed about future cohorts.</p><p>If you are selected, we keep it while we support you.</p><p>Documents from an application you did not send are deleted.</p></div>
   <div class="box"><h3>What you can ask for</h3><p>You can ask us at any time to see, correct or delete your information.</p><p>To do that, reply to any message you have received from our team.</p></div>
   <div class="box"><h3>When you visit this website</h3><p>We use no advertising or tracking cookies. Your browser remembers the language you choose. It also keeps what you type in the application form until you send it or close the tab.</p><p>The site is hosted by Render and loads its lettering from Google Fonts, so both receive your internet address, as with any website you open.</p></div>
 </div>
@@ -824,7 +825,7 @@ const field=f=>{const id='q-'+f.n,grp=['radio','check','date','file'].includes(f
  if(f.t==='radio'||f.t==='check')b=opt(f).map(o=>`<label class="op"><input type="${f.t==='check'?'checkbox':'radio'}" name="${f.n}" value="${e_(val(o))}"><span>${e_(lab(o))}</span></label>`).join('')+(f.w?`<div data-ot="${f.n}" hidden><input type="text" name="${f.n}_other" maxlength="200" dir="auto"></div>`:'');
  else if(f.t==='country')b=`<select id="${id}" name="${f.n}" ${d}${req}><option value="">Choose a country</option>${Object.entries(C).map(([c,n])=>`<option value="${e_(n)}" data-c="${c}">${e_(n)}</option>`).join('')}<option value="Other">Other</option></select>`;
  else if(f.t==='date')b=`<div class="dt">${[['d','Day',2,'bday-day'],['m','Month (1 to 12)',2,'bday-month'],['y','Year',4,'bday-year']].map(([k,l,n,a])=>`<label for="${id}-${k}"><span>${l}</span><input id="${id}-${k}" name="${f.n}_${k}" inputmode="numeric" maxlength="${n}" autocomplete="${a}"></label>`).join('')}</div>`;
- else if(f.t==='file')b=`<span class="qh">A clear photo or a PDF, up to 5 MB each. If you do not have it yet, leave this empty and we will ask you for it later.</span><ul class="fl-l" id="${id}-l"></ul><div class="up"><input type="file" id="${id}" multiple accept="image/jpeg,image/png,application/pdf" ${d}><span>Choose files</span></div>`;
+ else if(f.t==='file')b=`<span class="qh">A clear photo or a PDF, up to 5 MB each. If you do not have it yet, leave this empty and we will ask you for it later.</span><span class="qh">Files upload as soon as you choose them. If you do not send your application, we delete them.</span><ul class="fl-l" id="${id}-l"></ul><div class="up"><input type="file" id="${id}" multiple accept="image/jpeg,image/png,application/pdf" ${d}><span>Choose files</span></div>`;
  else if(f.t==='area')b=`<textarea id="${id}" name="${f.n}" maxlength="4000" dir="auto" ${d}${req}></textarea>`;
  else b=`<input id="${id}" name="${f.n}" type="${f.t==='tel'||f.t==='email'?f.t:'text'}" maxlength="${f.t==='year'?4:200}" ${f.t==='year'?'inputmode="numeric"':''} ${f.t==='tel'||f.t==='email'?'dir="ltr"':'dir="auto"'} ${f.a?`autocomplete="${f.a}"`:''} ${d}${req}>`;
  const er=`<p class="er" id="${id}-e"></p>`;
@@ -832,7 +833,8 @@ const field=f=>{const id='q-'+f.n,grp=['radio','check','date','file'].includes(f
 form.innerHTML=`<div class="af-p"><p id="af-n"></p><div><i id="af-i"></i></div></div>`+S.map((s,i)=>`<div class="st" data-s="${i}" hidden><h2 tabindex="-1">${e_(s.t)}</h2>${(s.i||[]).map(p=>`<p>${e_(p)}</p>`).join('')}${s.l?`<ol>${s.l.map(p=>`<li>${e_(p)}</li>`).join('')}</ol>`:''}${s.f.map(field).join('')}</div>`).join('')
  +`<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><div class="af-m note" id="af-m" role="alert"></div><div class="af-b"><button type="button" class="btn ghost" id="af-k"><span>Back</span></button><button type="submit" class="btn nx" id="af-x"></button></div>`;
 const el=form.elements,boxes=n=>[...form.querySelectorAll(`[name="${n}"]`)],wrap=n=>form.querySelector(`[data-f="${n}"]`);
-let step=0,files={cert:[],trans:[]},errs={},msg='',sending=false,busy=0,sid='',refNo='';
+/* files: {name, size, blob, uid, st: up (uploading), done or fail} */
+let step=0,files={cert:[],trans:[]},queue=Promise.resolve(),note='',errs={},msg='',sending=false,busy=0,sid='',refNo='';
 const newId=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
 const lang=()=>document.documentElement.lang||'en';
 const T=(k,p={})=>{let s=(window.SJPt?SJPt(k):k).replace(/\{(\w+)\}/g,(_,x)=>p[x]);return lang()==='ar'?s.replace(/\d/g,x=>'٠١٢٣٤٥٦٧٨٩'[x]):s};
@@ -855,20 +857,20 @@ const check=f=>{if(!shown(f))return'';const v=raw(f);
  return''};
 const showErr=n=>{const w=wrap(n),m=errs[n];w.classList.toggle('bad',!!m&&by[n].t!=='file');$('q-'+n+'-e').textContent=m?T(m[0],m[1]):'';w.querySelectorAll('input:not([type=file]),select,textarea').forEach(x=>m?x.setAttribute('aria-invalid','true'):x.removeAttribute('aria-invalid'))};
 const setErr=(n,m,p)=>{if(m)errs[n]=[m,p];else delete errs[n];showErr(n)};
-const drawFiles=n=>{const u=$('q-'+n+'-l');u.innerHTML='';files[n].forEach((x,i)=>{const li=document.createElement('li'),b=document.createElement('bdi'),r=document.createElement('button');b.textContent=x.name;r.type='button';r.textContent=T('Remove');r.setAttribute('aria-label',T('Remove')+' '+x.name);r.onclick=()=>{files[n].splice(i,1);setErr(n,'');drawFiles(n);$('q-'+n).focus()};li.append(b,r);u.append(li)})};
+const drawFiles=n=>{const u=$('q-'+n+'-l');u.innerHTML='';files[n].forEach((x,i)=>{const li=document.createElement('li'),b=document.createElement('bdi'),s=document.createElement('small'),r=document.createElement('button');b.textContent=x.name;s.textContent=T({up:'Uploading…',done:'Uploaded',fail:'Not uploaded yet. We will try again when you send.'}[x.st]);r.type='button';r.textContent=T('Remove');r.setAttribute('aria-label',T('Remove')+' '+x.name);r.onclick=()=>{files[n].splice(i,1);setErr(n,'');drawFiles(n);$('q-'+n).focus()};li.append(b,s,r);u.append(li)})};
 const names=()=>{let dn;try{dn=new Intl.DisplayNames([lang()],{type:'region',fallback:'none'})}catch(e){}const sup=lang()!=='en'&&dn&&dn.resolvedOptions().locale.startsWith(lang());
  form.querySelectorAll('option[data-c]').forEach(o=>{const own=window.SJPt?SJPt(C[o.dataset.c]):'';o.textContent=own&&own!==C[o.dataset.c]?own:(sup&&dn.of(o.dataset.c))||C[o.dataset.c]});
  form.querySelectorAll('option:not([data-c])').forEach(o=>o.textContent=T(o.value||'Choose a country'))};
 const draw=()=>{form.querySelectorAll('.st').forEach((x,i)=>x.hidden=i!==step);$('af-n').textContent=T('Step {a} of {b}',{a:step+1,b:S.length});$('af-i').style.width=(step+1)/S.length*100+'%';
  $('af-k').hidden=!step;$('af-k').disabled=sending;$('af-x').disabled=sending||busy>0;$('af-x').textContent=T(sending?'Sending…':busy?'Preparing your files…':step<S.length-1?'Next':'Send my application');
- const m=$('af-m');m.className='af-m note'+(msg&&!sending?' bad':'');m.innerHTML=sending?T('Keep this page open. Files can take a few minutes on a slow connection.'):msg?T(msg):''};
+ const m=$('af-m');m.className='af-m note'+(msg&&!sending?' bad':'');m.innerHTML=sending?note+' '+T('Keep this page open. Files can take a few minutes on a slow connection.'):msg?T(msg):''};
 const redraw=()=>{names();$('af-ref').textContent=refNo;Object.keys(errs).forEach(showErr);['cert','trans'].forEach(drawFiles);form.querySelectorAll('[data-ot] input').forEach(x=>x.setAttribute('aria-label',T('Please write your answer in the box.')));draw()};
 /* a draft stays in this browser tab only, and goes when the tab is closed or the form is sent */
 const KEY='sjp-form';
 const save=()=>{try{const v={};F.forEach(f=>{if(f.t!=='file'&&f.n!=='consent')v[f.n]=raw(f);if(f.w)v[f.n+'_other']=el[f.n+'_other'].value});sessionStorage.setItem(KEY,JSON.stringify({v,step,sid}))}catch(e){}};
 const load=()=>{try{const d=JSON.parse(sessionStorage.getItem(KEY));if(!d)return;sid=d.sid;F.forEach(f=>{const x=d.v[f.n];if(x==null)return;if(f.t==='radio'||f.t==='check')boxes(f.n).forEach(b=>b.checked=[].concat(x).includes(b.value));else if(f.t==='date')['y','m','d'].forEach((k,i)=>el[f.n+'_'+k].value=x[i]);else el[f.n].value=x;if(f.w)el[f.n+'_other'].value=d.v[f.n+'_other']||''});
  /* files cannot be kept in a draft, so go back no further than the step that asks for them */step=Math.min(d.step||0,1)}catch(e){}};
-const go=i=>{step=i;msg='';['cert','trans'].forEach(n=>setErr(n,''));draw();save();form.scrollIntoView();form.querySelector(`[data-s="${i}"] h2`).focus({preventScroll:true})};
+const go=i=>{step=i;msg='';if(i===S.length-1)wake();['cert','trans'].forEach(n=>setErr(n,''));draw();save();form.scrollIntoView();form.querySelector(`[data-s="${i}"] h2`).focus({preventScroll:true})};
 /* photos from phones are made smaller before sending, so the form works on slow connections */
 const shrink=async x=>{if(!/^image\/(jpeg|png)$/.test(x.type))return x;try{const b=await createImageBitmap(x,{imageOrientation:'from-image'}),k=Math.min(1,2200/Math.max(b.width,b.height));if(k===1&&x.size<1500000)return x;const c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(b,0,0,c.width,c.height);const o=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));return o&&o.size<x.size?new File([o],x.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):x}catch(e){return x}};
 const MB=1048576;
@@ -877,18 +879,27 @@ const MB=1048576;
   if(!/^(image\/(jpeg|png)|application\/pdf)$/.test(p.type)){setErr(n,'Please choose a photo (JPG or PNG) or a PDF.');continue}
   const x=await shrink(p);if(x.size>5*MB){setErr(n,'This file is larger than 5 MB. Please choose a smaller one.');continue}
   if([...files.cert,...files.trans].reduce((a,b)=>a+b.size,x.size)>20*MB){setErr(n,'Your files are too large together. Please remove one.');break}
-  files[n].push(x);drawFiles(n)}
+  const it={n,name:x.name,size:x.size,blob:x,uid:newId(),st:'up'};files[n].push(it);upload(it);drawFiles(n)}
  busy--;draw()}));
 const b64=x=>new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.onerror=j;f.readAsDataURL(x)});
-const send=async()=>{sid=sid||newId();save();sending=true;msg='';draw();const answers={};
+const post=async o=>{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),330000);try{const r=await fetch(APPLY_URL,{method:'POST',body:JSON.stringify({id:sid,...o}),signal:ctl.signal});return await r.json()}finally{clearTimeout(tm)}};
+/* documents go up one at a time, in the background, while the other questions are answered */
+const upload=it=>{if(!sid){sid=newId();save()}it.st='up';queue=queue.then(async()=>{for(let i=0;i<2&&it.st==='up'&&files[it.n].includes(it);i++)try{const j=APPLY_URL?await post({file:{kind:it.n,uid:it.uid,data:await b64(it.blob)}}):{ok:true};if(j.ok)it.st='done'}catch(e){}if(it.st==='up')it.st='fail';drawFiles(it.n)})};
+/* the script sleeps when nobody uses it, so wake it before it is needed */
+const wake=()=>{if(APPLY_URL)fetch(APPLY_URL).catch(()=>{})};
+const send=async()=>{sid=sid||newId();save();sending=true;msg='';note=T('Saving your application…');draw();const answers={};
  F.forEach(f=>{if(f.t==='file')return;let v=shown(f)?raw(f):'';const o=f.w?el[f.n+'_other'].value.trim():'',sw=x=>f.w&&x===OTHER&&o?OTHER+': '+o:x;
   if(f.t==='date')v=v[0]+'-'+v[1].padStart(2,'0')+'-'+v[2].padStart(2,'0');else if(f.t==='tel')v=phone(v);else if(f.t==='year')v=num(v);else if(Array.isArray(v))v=v.map(sw).join(', ');else v=sw(v);answers[f.h]=v});
- const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),330000);
- try{const up=[];for(const n of['cert','trans'])for(const x of files[n])up.push({kind:n,name:x.name,type:x.type,data:await b64(x)});
-  let ref;if(!APPLY_URL)ref='PREVIEW (nothing was sent)';
-  else{const r=await fetch(APPLY_URL,{method:'POST',body:JSON.stringify({id:sid,language:lang(),website:el.website.value,answers,files:up}),signal:ctl.signal});const j=await r.json();if(!j.ok)throw Error(j.error);ref=j.ref}
+ const all=[...files.cert,...files.trans];
+ try{let j;for(let i=0;i<2;i++){
+   all.filter(x=>x.st==='fail').forEach(upload);
+   for(const[k,x]of all.entries()){if(x.st==='up'){note=T('Uploading your documents: {a} of {b}.',{a:k+1,b:all.length});draw();while(x.st==='up')await new Promise(r=>setTimeout(r,100))}if(x.st!=='done')throw Error('upload')}
+   await queue;note=T('Saving your application…');draw();
+   j=APPLY_URL?await post({language:lang(),website:el.website.value,answers,uploads:all.map(x=>x.uid)}):{ok:true,ref:'PREVIEW (nothing was sent)'};
+   if(j.error!=='files')break;all.forEach(x=>x.st='fail')}
+  if(!j.ok)throw Error(j.error);const ref=j.ref;
   sending=false;try{sessionStorage.removeItem(KEY)}catch(e){}form.reset();files={cert:[],trans:[]};sid='';refNo=ref;step=0;sync();redraw();form.hidden=true;ok.hidden=false;ok.scrollIntoView();ok.querySelector('h2').focus({preventScroll:true})
- }catch(e){sending=false;msg='Your application was not confirmed. Check your internet connection and press send again. Your answers are still here, and sending twice will not create two applications.';draw()}finally{clearTimeout(tm)}};
+ }catch(e){sending=false;msg='Your application was not confirmed. Check your internet connection and press send again. Your answers are still here, and sending twice will not create two applications.';draw()}};
 form.addEventListener('submit',e=>{e.preventDefault();if(sending||busy)return;let bad;S[step].f.forEach(f=>{const m=check(f);if(f.t!=='file')setErr(f.n,m);if(m&&!bad)bad=f});
  if(bad){const w=wrap(bad.n);w.scrollIntoView({block:'center'});(bad.w&&!form.querySelector(`[data-ot="${bad.n}"]`).hidden?el[bad.n+'_other']:w.querySelector('input,select,textarea')).focus({preventScroll:true});return}
  step<S.length-1?go(step+1):send()});
@@ -900,6 +911,7 @@ form.addEventListener('change',e=>{const w=e.target.closest('[data-f]');if(!w||e
 form.addEventListener('input',e=>{const w=e.target.closest('[data-f]');if(!w||e.target.type==='file')return;save();const f=by[w.dataset.f];if(errs[f.n])setErr(f.n,check(f))});
 /* opening the form again after sending starts a fresh one */
 const reopen=()=>{if(form.hidden&&!document.getElementById('p-form').classList.contains('on')){form.hidden=false;ok.hidden=true}};addEventListener('hashchange',reopen);addEventListener('sjp-route',reopen);
+let woken;const warm=()=>{if(!woken&&document.getElementById('p-form').classList.contains('on')){woken=1;wake()}};addEventListener('hashchange',warm);addEventListener('sjp-route',warm);warm();
 addEventListener('beforeunload',e=>{if(sending)e.preventDefault()});
 load();sync();redraw();addEventListener('sjp-lang',redraw);
 }
