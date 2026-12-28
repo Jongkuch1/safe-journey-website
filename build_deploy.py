@@ -23,6 +23,9 @@ SITE = 'https://safejourneyprogram.com'
 src, out = sys.argv[1], sys.argv[2]
 s = open(src, encoding='utf-8').read()
 
+# The form must know where to send applications, or people would lose their answers.
+assert 'const APPLY_URL=' not in s or re.search(r"const APPLY_URL='https://script\.google\.com/macros/s/[\w-]+/exec'", s) or '--test' in sys.argv, 'set APPLY_URL in the page script'
+
 # 1. Move the translation dictionary into one file per language.
 m = re.search(r'const D=(\{.*?\});\n', s, re.S)
 D = json.loads(m.group(1))
@@ -46,7 +49,7 @@ s = re.sub(r'"data:image/jpeg;base64,([^"]+)"', photo, s)
 
 pages = re.findall(r'<main class="page[^"]*" id="p-([^"]+)"', s)
 progs = ['university', 'ausbildung', 'conferences', 'au-pair']
-path_of = lambda p: '/' if p == 'home' else ('/programmes/' + p if p in progs else '/' + p)
+path_of = lambda p: '/' if p == 'home' else ('/apply/form' if p == 'form' else '/programmes/' + p if p in progs else '/' + p)
 
 # Section addresses come from the SECTIONS table in the page script.
 sections = json.loads(re.search(r'const SECTIONS=(\{.*?\});', s).group(1))

@@ -23,7 +23,7 @@ Live site: https://safejourneyprogram.com
 
 Visitors can compare the four programmes, see what each one asks for, read practical guides (German levels, costs, scholarships, visas) and then apply. The site has no accounts, no database and no server code. Applications are collected with Google Forms:
 
-- [Cohort 1 application form](https://forms.gle/1Qmor64VVZiJixF19), open to South Sudanese applicants wherever they live
+- [Cohort 1 application form](https://safejourneyprogram.com/apply/form), a Google Form shown inside the site, open to South Sudanese applicants wherever they live
 - [Waitlist form](https://forms.gle/Jb7dwrDeg7TqxeLf6), for applicants from other countries, which are coming soon
 
 Main features:
@@ -57,6 +57,7 @@ Main features:
 | `/privacy` | What information SJP collects, how it is used and how long it is kept |
 | `/faq` | Common questions in four groups: applying, money, programmes and language, visas and safety |
 | `/apply` | The application form, the waitlist and what to prepare |
+| `/apply/form` | The Cohort 1 application form, inside the site |
 
 Unknown addresses get `404.html`, which shows the home page.
 
