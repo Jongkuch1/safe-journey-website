@@ -10,7 +10,8 @@ This script writes, into the output folder:
   - one <page>/<section>/index.html per page section (/about/team), a copy
     of its page, so section links never need a #;
   - 404.html (the home page, used for unknown addresses);
-  - i18n-data.js (the translation dictionary, shared by every page);
+  - i18n/<language>.js (one translation file per language; a visitor only
+    downloads the language they choose);
   - img/ (the photos embedded in the master);
   - sitemap.xml and robots.txt.
 Each page file carries <meta name="sjp-paths">, which switches the router
@@ -22,13 +23,17 @@ SITE = 'https://safe-journey-program.onrender.com'
 src, out = sys.argv[1], sys.argv[2]
 s = open(src, encoding='utf-8').read()
 
-# 1. Move the translation dictionary into a shared file.
+# 1. Move the translation dictionary into one file per language.
 m = re.search(r'const D=(\{.*?\});\n', s, re.S)
-open(os.path.join(out, 'i18n-data.js'), 'w', encoding='utf-8').write('window.SJP_D=' + m.group(1) + ';\n')
-s = s[:m.start()] + 'const D=window.SJP_D||{};\n' + s[m.end():]
-# load it just before the script that uses it
+D = json.loads(m.group(1))
+os.makedirs(os.path.join(out, 'i18n'), exist_ok=True)
+for lang, words in D.items():
+    open(os.path.join(out, 'i18n', lang + '.js'), 'w', encoding='utf-8').write(
+        '(window.SJP_D=window.SJP_D||{}).' + lang + '=' + json.dumps(words, ensure_ascii=False) + ';\n')
+s = s[:m.start()] + 'const D=window.SJP_D=window.SJP_D||{};\n' + s[m.end():]
+# a returning visitor's saved language loads just before the script that uses it
 i = s.rfind('<script', 0, m.start())
-s = s[:i] + '<script src="/i18n-data.js"></script>\n' + s[i:]
+s = s[:i] + '<script>try{var l=localStorage.getItem("sjp-lang");if(/^(' + '|'.join(D) + ')$/.test(l))document.write(\'<script src="/i18n/\'+l+\'.js"><\\/script>\')}catch(e){}</script>\n' + s[i:]
 
 # 2. Save embedded photos as shared files, so every page stays small.
 os.makedirs(os.path.join(out, 'img'), exist_ok=True)

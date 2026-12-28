@@ -32,7 +32,8 @@ Main features:
 - Six languages, including Arabic with a right-to-left layout
 - Layouts for phones, tablets and computers
 - A programme comparison table that turns into stacked rows on small screens
-- Keyboard-friendly menus, visible focus outlines and support for the reduced-motion setting
+- An "Apply now" button that stays in reach on phones and tablets, and long step lists that fold on phones
+- Keyboard-friendly menus, a skip link, visible focus outlines and support for the reduced-motion setting
 
 | Ausbildung page | Phone |
 | --- | --- |
@@ -55,7 +56,7 @@ Main features:
 | `/fees` | How the fee is agreed, plus the disclaimer |
 | `/privacy` | What information SJP collects, how it is used and how long it is kept |
 | `/faq` | Four common questions |
-| `/apply` | What to prepare, the application form and the waitlist |
+| `/apply` | The application form, the waitlist and what to prepare |
 
 Unknown addresses get `404.html`, which shows the home page.
 
@@ -71,7 +72,7 @@ about/ apply/ faq/ ...  one folder per page, each with an index.html (generated)
 programmes/             comparison page plus one folder per programme (generated)
 404.html                shown for unknown addresses (generated)
 about/team/ ...         one folder per page section, a copy of its page (generated)
-i18n-data.js            translations, shared by every page (generated)
+i18n/                   translations, one file per language (generated)
 img/                    photos taken out of the master (generated)
 sitemap.xml, robots.txt for search engines (generated)
 build_deploy.py         the script that writes all the files above
@@ -86,7 +87,7 @@ You need Python 3 and a browser. From the repository folder:
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000. Use a server instead of double-clicking `index.html`, because the pages load `/i18n-data.js` from the root of the site.
+Then open http://localhost:8000. Use a server instead of double-clicking `index.html`, because the pages load the translations from `/i18n/`, at the root of the site.
 
 Python's simple server doesn't use `404.html`, so unknown addresses show its own error page locally.
 
@@ -104,7 +105,7 @@ python3 build_deploy.py path/to/master/index.html .
 
 It should print `built 14 pages`. The script does this:
 
-1. Moves the translation dictionary out of the master into `i18n-data.js`, so visitors download it once.
+1. Moves the translation dictionary out of the master into one file per language in `i18n/`, so visitors download only the language they choose.
 2. Writes one HTML file per page. Every file holds the full site, but opens on its own page with its own title and canonical link.
 3. Adds a `sjp-paths` meta tag, which tells the page script to use clean addresses like `/about` instead of `#about`.
 4. Writes a folder for each page section, so `/about/team` opens the About page at the team. Addresses never contain a `#`.
@@ -165,4 +166,4 @@ Another static host works too if it serves `folder/index.html` for `/folder` and
 | Some text stays in English | The English text changed and no longer matches its translation key |
 | `AttributeError: 'NoneType' object has no attribute 'group'` when building | The script was given the built `index.html` instead of the master file |
 | A change disappeared | It was made in a built page and the next build replaced it |
-| Only English works locally | The page was opened as a file, so `/i18n-data.js` could not load |
+| Only English works locally | The page was opened as a file, so the files in `/i18n/` could not load |
