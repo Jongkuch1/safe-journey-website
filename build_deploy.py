@@ -49,7 +49,7 @@ s = re.sub(r'"data:image/jpeg;base64,([^"]+)"', photo, s)
 
 pages = re.findall(r'<main class="page[^"]*" id="p-([^"]+)"', s)
 progs = ['university', 'ausbildung', 'conferences', 'au-pair']
-path_of = lambda p: '/' if p == 'home' else ('/apply/form' if p == 'form' else '/programmes/' + p if p in progs else '/' + p)
+path_of = lambda p: '/' if p == 'home' else ('/apply/' + p if p in ('form', 'waitlist') else '/programmes/' + p if p in progs else '/' + p)
 
 # Section addresses come from the SECTIONS table in the page script.
 sections = json.loads(re.search(r'const SECTIONS=(\{.*?\});', s).group(1))
