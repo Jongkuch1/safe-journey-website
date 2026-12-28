@@ -475,7 +475,7 @@ div.ph-t{display:grid;place-items:center;background:var(--or);border-color:var(-
 <main class="page" id="p-how-it-works">
 <div class="ph"><div class="w"><p class="crumb"><a href="#home">Home</a> / How it works</p><h1>How it <span class="o">works</span></h1>
 <p class="lead">Whichever pathway you choose, every applicant follows the same structured process.</p>
-<div class="toc"><a href="#hw-steps">The 8 steps</a><a href="#hw-time">How long it takes</a><a href="#hw-ready">Get ready now</a></div></div></div>
+<div class="toc"><a href="#hw-steps">The 8 steps</a><a href="#hw-time">How long it takes</a></div></div></div>
 <section id="hw-steps"><div class="w">
   <ol class="steps">
     <li><div><h3>Registration</h3><p>Submit your free application through the Safe Journey Program form.</p></div></li>
@@ -496,9 +496,6 @@ div.ph-t{display:grid;place-items:center;background:var(--or);border-color:var(-
     <tr><td>Conferences &amp; Fellowships</td><td>Each opportunity's deadline</td><td>About 3–9 months before the event</td></tr>
     <tr><td>Au Pair</td><td>Reaching A1 German and finding a family</td><td>About 4–8 months</td></tr>
   </tbody></table></div>
-</div></section>
-<section id="hw-ready"><div class="w">
-  <div class="box t"><h3>Things you can start today</h3><ul class="ticks"><li>Apply for or renew your passport</li><li>Collect your certificates and transcripts in one folder</li><li>Start learning German, even at A1 (see <a href="#guides" style="color:var(--or)">Guides</a>)</li><li>Write a simple one-page CV (see <a href="#g-cv" style="color:var(--or)">CV templates</a>)</li><li>Think about how you will fund your journey</li></ul></div>
 </div></section>
 </main>
 
@@ -646,7 +643,7 @@ const closeMenus=()=>{nav.classList.remove('open');mb.setAttribute('aria-expande
 const pageOf=h=>{if(pages.includes(h))return[h,null];const el=document.getElementById(h);const pg=el&&el.closest('.page');return pg?[pg.id.slice(2),h]:['home',null]};
 const PATHS=!!document.querySelector('meta[name="sjp-paths"]')&&/^https?:$/.test(location.protocol);
 const pathOf=pg=>pg==='home'?'/':(P.some(p=>p[0]===pg)?'/programmes/'+pg:'/'+pg);
-const SECTIONS={"about-who":"who-we-are","about-vm":"vision-and-mission","about-where":"where-we-work","about-values":"values","about-team":"team","prog-compare":"compare","prog-choose":"choose","uni-glance":"at-a-glance","uni-who":"who","uni-routes":"routes","uni-money":"money","uni-how":"how-we-help","uni-docs":"documents","aus-what":"what-it-is","aus-glance":"at-a-glance","aus-a":"route-a","aus-b":"route-b","aus-fields":"fields","aus-know":"good-to-know","conf-why":"why","conf-who":"who","conf-fund":"funding","conf-how":"how-we-help","conf-tips":"tips","ap-rules":"rules","ap-what":"what-it-is","ap-how":"how-we-help","ap-after":"afterwards","hw-steps":"steps","hw-time":"timings","hw-ready":"get-ready","g-german":"learning-german","g-cv":"cv","g-money":"costs","g-schol":"scholarships","g-visa":"visas","g-other":"volunteering","g-safe":"stay-safe"};
+const SECTIONS={"about-who":"who-we-are","about-vm":"vision-and-mission","about-where":"where-we-work","about-values":"values","about-team":"team","prog-compare":"compare","prog-choose":"choose","uni-glance":"at-a-glance","uni-who":"who","uni-routes":"routes","uni-money":"money","uni-how":"how-we-help","uni-docs":"documents","aus-what":"what-it-is","aus-glance":"at-a-glance","aus-a":"route-a","aus-b":"route-b","aus-fields":"fields","aus-know":"good-to-know","conf-why":"why","conf-who":"who","conf-fund":"funding","conf-how":"how-we-help","conf-tips":"tips","ap-rules":"rules","ap-what":"what-it-is","ap-how":"how-we-help","ap-after":"afterwards","hw-steps":"steps","hw-time":"timings","g-german":"learning-german","g-cv":"cv","g-money":"costs","g-schol":"scholarships","g-visa":"visas","g-other":"volunteering","g-safe":"stay-safe"};
 const urlOf=h=>{const[pg,anchor]=pageOf(h||'home');const b=pathOf(pg);return SECTIONS[anchor]?b+'/'+SECTIONS[anchor]:b};
 const byPath={};pages.forEach(p=>byPath[pathOf(p)]=p);Object.keys(SECTIONS).forEach(k=>byPath[urlOf(k)]=k);
 const fixLinks=()=>{if(!PATHS)return;document.querySelectorAll('a[href^="#"]').forEach(a=>{const h=decodeURIComponent(a.getAttribute('href').slice(1));if(h)a.setAttribute('href',urlOf(h))})};
