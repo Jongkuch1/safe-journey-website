@@ -211,6 +211,31 @@ footer ul{gap:0}footer li a{display:inline-block;padding:7px 0}
  footer{padding-top:36px}
 }
 .tm{display:flex;flex-direction:column}.tm .so{display:flex;gap:10px;margin-top:auto;padding-top:14px}.tm .so a{width:44px;height:44px;border-radius:50%;background:var(--tint);color:var(--or);display:grid;place-items:center}.tm .so a:hover{background:var(--or);color:#fff}
+/* application form */
+.af-w{max-width:780px}.af[hidden],.af [hidden]{display:none!important}
+.af-p{margin-bottom:26px}.af-p p{font-weight:600;color:var(--or);margin-bottom:8px}.af-p div{height:8px;border-radius:9px;background:var(--tint);overflow:hidden}.af-p i{display:block;height:100%;width:0;background:var(--or);border-radius:9px;transition:width .25s}
+.af h2{font-size:clamp(25px,3.2vw,32px);margin-bottom:8px}.af h2:focus{outline:none}
+.af .st>p{color:var(--mute)}.af .st>ol{margin:12px 0;padding-inline-start:24px;color:var(--mute)}.af .st>ol li{margin:6px 0}
+.fq{border:0;margin:26px 0 0;padding:0}.fq legend{padding:0}
+.fq .ql{display:block;font-weight:600;font-size:18px;line-height:1.4}.fq .ql small{font-weight:400;color:var(--mute);font-size:15px;margin-inline-start:6px}
+.fq .qh{display:block;color:var(--mute);font-size:15px;line-height:1.5;margin-top:2px}
+.fq input:not([type=checkbox]):not([type=radio]):not([type=file]),.fq select,.fq textarea{display:block;width:100%;margin-top:8px;min-height:50px;padding:11px 14px;border:1.5px solid #8793a3;border-radius:12px;background:#fff;color:var(--navy);font-family:inherit;font-size:17px;line-height:1.5}html[lang=ar] .af ol{list-style:arabic-indic}
+.fq textarea{min-height:130px;resize:vertical}
+.fq :is(input,select,textarea):focus-visible{outline:3px solid #8cc3f0;outline-offset:1px;border-color:var(--or)}
+.op{display:flex;gap:12px;align-items:center;min-height:48px;margin-top:8px;padding:9px 14px;border:1.5px solid #c5ced9;border-radius:12px;cursor:pointer;line-height:1.4}
+.op:hover{border-color:var(--or)}.op:has(input:checked){border-color:var(--or);background:var(--tint)}
+.op input{flex:none;width:21px;height:21px;margin:0;accent-color:var(--or)}
+.dt{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:12px;margin-top:6px}.dt label{font-size:15px;color:var(--mute)}.dt input{margin-top:3px!important}
+.er{color:#b42318;font-weight:600;font-size:16px;margin-top:8px}.er:empty{display:none}
+.fq.bad :is(input:not([type=checkbox]):not([type=radio]),select,textarea),.fq.bad .op{border-color:#b42318!important}
+.up{position:relative;display:inline-flex;margin-top:10px}.up input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.up span{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1.5px dashed var(--or);border-radius:12px;color:var(--or);font-weight:600}.up:hover span{background:var(--tint)}.up input:focus-visible+span{outline:3px solid #8cc3f0;outline-offset:2px}
+.fl-l{list-style:none;margin:0;padding:0}.fl-l li{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:8px;padding:6px 6px 6px 14px;border-radius:12px;background:var(--tint)}.fl-l bdi{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fl-l button{flex:none;min-height:44px;padding:0 12px;border:0;background:none;color:var(--or);font:600 16px "Josefin Sans",sans-serif;text-decoration:underline;cursor:pointer}
+.af-b{display:flex;gap:12px;margin-top:34px;align-items:center}.af-b .nx{margin-inline-start:auto}.af .btn[disabled]{opacity:.6;cursor:default}
+.af-m{margin-top:18px}.af-m:empty{display:none}.af-m.bad{border-color:#b42318;background:#fdf1f0}.af-m a{color:var(--or);font-weight:600}
+.hp{position:absolute;inset-inline-start:-9999px;top:0;height:1px;overflow:hidden}
+@media(max-width:700px){.af-b .btn{padding:0 22px}.af-b .nx{flex:1}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -612,12 +637,12 @@ footer ul{gap:0}footer li a{display:inline-block;padding:7px 0}
 <div class="ph"><div class="w"><p class="crumb"><a href="#home">Home</a> / Privacy</p><h1>Your <span class="o">privacy</span></h1>
 <p class="lead">What we ask you for, why we need it, who sees it and what you can ask us to do with it.</p></div></div>
 <section><div class="w grid g2 pv">
-  <div class="box"><h3>What we collect</h3><ul class="ticks"><li>Your name, contact details and where you live</li><li>Your education, languages and passport status</li><li>The programme you want and how you plan to fund it</li><li>If we work together, the documents your applications need</li></ul></div>
+  <div class="box"><h3>What we collect</h3><ul class="ticks"><li>Your name, contact details and where you live</li><li>Your education, languages and passport status</li><li>The programme you want and how you plan to fund it</li><li>Your certificate and transcripts, if you upload them</li><li>If we work together, the documents your applications need</li></ul></div>
   <div class="box"><h3>How we use it</h3><ul class="ticks"><li>To assess your application</li><li>To contact you by WhatsApp, phone or email about the program</li><li>To prepare the applications named in your contract</li><li>To tell people on the waitlist when their country opens</li></ul></div>
-  <div class="box"><h3>Who sees it</h3><p>Only the Safe Journey team. We never sell your information, and we do not share it with universities, employers, agents or anyone else without your written permission.</p><p>Our forms run on Google Forms, so your answers are stored in our Google account.</p></div>
+  <div class="box"><h3>Who sees it</h3><p>Only the Safe Journey team. We never sell your information, and we do not share it with universities, employers, agents or anyone else without your written permission.</p><p>Your application and documents are stored in our private Google account. The waitlist uses Google Forms.</p></div>
   <div class="box"><h3>How long we keep it</h3><p>If you are not selected, we delete your information within 12 months, unless you ask us to keep you informed about future cohorts.</p><p>If you are selected, we keep it while we support you.</p></div>
   <div class="box"><h3>What you can ask for</h3><p>You can ask us at any time to see, correct or delete your information.</p><p>To do that, reply to any message you have received from our team.</p></div>
-  <div class="box"><h3>When you visit this website</h3><p>We use no advertising or tracking cookies. Your browser remembers only the language you choose.</p><p>The site is hosted by Render and loads its lettering from Google Fonts, so both receive your internet address, as with any website you open.</p></div>
+  <div class="box"><h3>When you visit this website</h3><p>We use no advertising or tracking cookies. Your browser remembers the language you choose. It also keeps what you type in the application form until you send it or close the tab.</p><p>The site is hosted by Render and loads its lettering from Google Fonts, so both receive your internet address, as with any website you open.</p></div>
 </div>
 <div class="w"><p class="mute" style="margin-top:22px;font-size:15px">Last updated: December 2026</p></div></section>
 </main>
@@ -634,11 +659,11 @@ footer ul{gap:0}footer li a{display:inline-block;padding:7px 0}
 <div class="ph"><div class="w"><p class="crumb"><a href="#home">Home</a> / Apply</p><span class="pill open">Admissions open: Cohort 1</span><h1>Apply for <span class="o">Cohort 1</span></h1>
 <p class="lead">The application is free and takes about 15 minutes. Our team reviews every application and contacts you about the next step.</p></div></div>
 <section><div class="w grid g2">
-  <div class="box t ch"><h2 style="font-size:26px;margin-bottom:12px">I am South Sudanese</h2><p>Cohort 1 is open to you wherever you live, including in Uganda, Kenya or Rwanda.</p><a class="btn" href="#form">Open the application form <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><small>The form is here on our website.</small></div>
+  <div class="box t ch"><h2 style="font-size:26px;margin-bottom:12px">I am South Sudanese</h2><p>Cohort 1 is open to you wherever you live, including in Uganda, Kenya or Rwanda.</p><a class="btn" href="#form">Open the application form <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><small>The form is here on our website, in six languages.</small></div>
   <div class="box ch"><h2 style="font-size:26px;margin-bottom:12px">I am from another country</h2><p>More countries are coming soon. Join the waitlist and we will tell you when yours opens.</p><a class="btn ghost" href="https://forms.gle/Jb7dwrDeg7TqxeLf6" target="_blank" rel="noopener">Join the waitlist <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><small>The form opens in Google Forms.</small></div>
 </div></section>
 <section><div class="w grid g2">
-  <div class="box"><h3>Before you start, have ready</h3><ul class="ticks"><li>Your contact details, including WhatsApp</li><li>Your highest education level, school and grades</li><li>Which countries and programmes interest you</li><li>Your English and German level, and any test scores</li><li>Your passport status</li><li><span>A CV, if you have one. You can make one with the free <a href="https://europass.europa.eu/en/create-europass-cv" target="_blank" rel="noopener" style="color:var(--or)">Europass CV templates</a></span></li><li>A rough idea of how you will fund your journey</li></ul></div>
+  <div class="box"><h3>Before you start, have ready</h3><ul class="ticks"><li>Your contact details, including WhatsApp</li><li>Your highest education level, school and grades</li><li>Which countries and programmes interest you</li><li>Your English and German level, and any test scores</li><li>Your passport status</li><li>A clear photo or PDF of your certificate and transcripts, if you have them</li><li><span>A CV, if you have one. You can make one with the free <a href="https://europass.europa.eu/en/create-europass-cv" target="_blank" rel="noopener" style="color:var(--or)">Europass CV templates</a></span></li><li>A rough idea of how you will fund your journey</li></ul></div>
   <div class="box t"><h3>The form covers 8 short sections</h3><ol class="mini"><li>Contact details and location</li><li>Education</li><li>Destination and programme</li><li>Languages</li><li>Passport</li><li>Funding</li><li>About you</li><li>Consent and data protection</li></ol></div>
 </div></section>
 </main>
@@ -647,7 +672,9 @@ footer ul{gap:0}footer li a{display:inline-block;padding:7px 0}
 <main class="page on" id="p-form">
 <div class="ph"><div class="w"><p class="crumb"><a href="#home">Home</a> / <a href="#apply">Apply</a> / Application form</p><h1>Cohort 1 <span class="o">application form</span></h1>
 <p class="lead">For South Sudanese nationals, wherever they live. Applying is free.</p></div></div>
-<section style="padding-top:32px"><div class="w" style="max-width:820px"><p>The form is in English. If it does not appear below, <a href="https://docs.google.com/forms/d/e/1FAIpQLSfUHxM4SF8XRSQkH2M3GYYXnRvHqE0ZpKrSy-uv4COpF5ukIQ/viewform" target="_blank" rel="noopener" style="color:var(--or);font-weight:600">open it in a new tab</a>.</p><iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfUHxM4SF8XRSQkH2M3GYYXnRvHqE0ZpKrSy-uv4COpF5ukIQ/viewform?embedded=true" title="Cohort 1 application form" loading="lazy" style="display:block;width:100%;height:max(640px,86vh);border:1px solid var(--line);border-radius:18px;margin-top:18px"></iframe></div></section>
+<section><div class="w af-w"><form class="af" id="af" novalidate></form>
+<div class="af" id="af-ok" hidden><h2 tabindex="-1">Thank you. We have your application.</h2><p><span>Your reference number is</span> <b id="af-ref" dir="ltr"></b></p><p>Please write it down.</p><p>Our team will review your application and contact you by WhatsApp, phone or email.</p><p class="note">Be careful of anyone who asks you for money in the name of Safe Journey Program. Applying is free.</p></div>
+</div></section>
 </main>
 
 <section id="endcta"><div class="w"><div class="cta"><div><h2>Ready to <span class="o">begin?</span></h2><p class="mute" style="margin-top:8px">Cohort 1 applications are open. The form takes about 15 minutes.</p></div><a class="btn" href="#apply">Apply now</a></div></div></section>
@@ -734,6 +761,149 @@ else addEventListener('hashchange',go);
 go();
 }
 </script>
+<script>
+{
+/* Application form. Answers are sent in English whatever language is shown, so the team's Sheet stays easy to sort.
+   APPLY_URL is the address of the Google script that saves them (apply-form/Code.gs). It is not a secret: it can only receive applications. */
+const APPLY_URL='https://script.google.com/macros/s/AKfycbwnOQoqY0fuAt3xg__M4AqiLdgSvYINudaddjfyZdWm_NByvHJaxrPcgRWKJ_Zmeu2cUQ/exec';
+const OTHER='Other',YN=['Yes','No'];
+const C={SS:'South Sudan',DZ:'Algeria',AO:'Angola',BJ:'Benin',BF:'Burkina Faso',BI:'Burundi',CV:'Cabo Verde',CM:'Cameroon',CF:'Central African Republic',TD:'Chad',KM:'Comoros',CG:'Congo (Brazzaville)',CI:"Côte d'Ivoire",CD:'DR Congo',DJ:'Djibouti',EG:'Egypt',GQ:'Equatorial Guinea',ER:'Eritrea',ET:'Ethiopia',GA:'Gabon',GM:'Gambia',GH:'Ghana',GN:'Guinea',GW:'Guinea-Bissau',KE:'Kenya',LR:'Liberia',LY:'Libya',MG:'Madagascar',MW:'Malawi',ML:'Mali',MR:'Mauritania',MU:'Mauritius',MA:'Morocco',MZ:'Mozambique',NE:'Niger',NG:'Nigeria',RW:'Rwanda',ST:'São Tomé and Príncipe',SN:'Senegal',SC:'Seychelles',SL:'Sierra Leone',SO:'Somalia',SD:'Sudan',TZ:'Tanzania',TG:'Togo',TN:'Tunisia',UG:'Uganda',ZM:'Zambia',ZW:'Zimbabwe'};
+/* n: name, h: column in the Sheet, q: question shown (when shorter than h), t: type, x: optional, m: hint, o: options, w: offer "Other" with a text box */
+const ALL='Tick all that apply.';
+const S=[
+{t:'Contact details and location',f:[
+ {n:'name',h:'Full name (as written in your passport or national ID)',q:'Full name',m:'As written in your passport or national ID.',a:'name'},
+ {n:'phone',h:'Phone / WhatsApp number (with country code, e.g. +211...)',q:'Phone or WhatsApp number',m:'Start with your country code, for example +211.',t:'tel',a:'tel'},
+ {n:'email',h:'Email address',t:'email',a:'email'},
+ {n:'country',h:'Country where you currently live',t:'country'},
+ {n:'city',h:'City or town where you currently live',a:'address-level2'},
+ {n:'gender',h:'Gender',t:'radio',x:1,o:['Female','Male','Prefer not to say']},
+ {n:'dob',h:'Date of birth',t:'date'}]},
+{t:'Education',f:[
+ {n:'level',h:'Highest level of education you have COMPLETED',q:'Highest level of education you have completed',t:'radio',o:['Secondary school certificate (e.g. South Sudan Certificate of Secondary Education)','Diploma / certificate',"Bachelor's degree","Master's degree",OTHER]},
+ {n:'field',h:'Field of study / subject combination (e.g. Science, Arts, Nursing, Economics)',q:'Field of study or subject combination',m:'For example Science, Arts, Nursing or Economics.'},
+ {n:'school',h:'Name of your school, college or university'},
+ {n:'year',h:'Year you completed (or expect to complete) this level',t:'year'},
+ {n:'grade',h:'Final grade, division, aggregate or GPA (if known)',q:'Final grade, division, aggregate or GPA',x:1},
+ {n:'docs',h:'Which documents do you have ready now? (tick all that apply)',q:'Which documents do you have ready now?',m:ALL,t:'check',none:'None yet',o:['Secondary school certificate','Academic transcripts','University degree certificate','CV / résumé','None yet']},
+ {n:'cert',h:'Secondary certificate files',q:'Upload your South Sudan Certificate of Secondary Education',m:'If your certificate is from another country, upload that one.',t:'file',x:1,max:3},
+ {n:'trans',h:'Transcript files',q:'Upload your transcripts',t:'file',x:1,max:5}]},
+{t:'Destination and programme',f:[
+ {n:'dest',h:'Where would you like to go? (tick all that apply)',q:'Where would you like to go?',m:ALL,t:'check',w:1,o:['Germany','Another EU country','Not sure yet']},
+ {n:'prog',h:'What type of programme are you interested in?',m:ALL,t:'check',o:["Bachelor's degree","Master's degree",'Foundation year / Studienkolleg (Germany)','Vocational training / Ausbildung (Germany)',['Germany Language course','German language course'],'Not sure yet']},
+ {n:'study',h:'What would you like to study? (course or field)',q:'What would you like to study?',m:'The course or field.'},
+ {n:'start',h:'When would you like to start?',t:'radio',o:['2027','2028','Later / not sure']}]},
+{t:'Languages',f:[
+ {n:'english',h:'How would you rate your English?',t:'radio',o:['Basic','Intermediate','Fluent / advanced','Native-level / studied in English']},
+ {n:'test',h:'Have you taken an English test?',t:'radio',w:1,o:['IELTS','TOEFL','Duolingo English Test','Planning to take one','No']},
+ {n:'score',h:'If yes, what was your score and when did you take it?',q:'What was your score, and when did you take the test?',x:1,if:v=>['IELTS','TOEFL','Duolingo English Test',OTHER].includes(v.test)},
+ {n:'german',h:'What is your German level?',t:'radio',o:['None','A1','A2','B1','B2','C1','C2','Currently learning (level not certified)']},
+ {n:'learn',h:'Would you be willing to learn German before or during your studies?',t:'radio',o:['Yes','Maybe','No']}]},
+{t:'Passport',f:[
+ {n:'pass',h:'Do you have a passport?',t:'radio',o:['Yes, valid for more than 12 months','Yes, but it expires within 12 months','I have applied and am waiting for it','No, not yet']},
+ {n:'visa',h:'Have you ever applied for a visa to study or work abroad?',t:'radio',o:['No','Yes, and it was approved','Yes, and it was refused','Yes, still waiting']}]},
+{t:'Funding',i:['Studying abroad has real costs, such as proof of funds for a visa, travel and application fees. Honest answers help us give you realistic advice. We do not share them outside our team.'],f:[
+ {n:'fund',h:'How do you plan to fund your studies and living costs? (tick all that apply)',q:'How do you plan to fund your studies and living costs?',m:ALL,t:'check',w:1,o:['Myself / my family','A sponsor (relative, church, organisation)','Scholarship','Education loan / blocked-account loan','I do not know yet']},
+ {n:'amount',h:'About how much could you and your family contribute in total (in US dollars)?',t:'radio',o:['Less than $1,000','$1,000 – $5,000','$5,000 – $10,000','More than $10,000','Prefer not to say']}]},
+{t:'About you',f:[
+ {n:'why',h:'Why do you want to study abroad, and what do you hope to do after your studies? (a few sentences)',q:'Why do you want to study abroad, and what do you hope to do after your studies?',m:'A few sentences are enough.',t:'area'},
+ {n:'challenge',h:'What is your biggest challenge or question about going abroad?',t:'area',x:1},
+ {n:'heard',h:'How did you hear about the Safe Journey Program?',t:'radio',w:1,o:['WhatsApp','Facebook','Instagram / TikTok','Friend or family member','School or university','Church or community group','SJP team member']},
+ {n:'ref',h:'If someone referred you, what is their name?',x:1}]},
+{t:'Consent and data protection',i:['We use your answers and the documents you upload only to assess your application for Cohort 1 and to contact you about the program. They are stored securely and only the Safe Journey team can see them. We will not sell them or share them with anyone else, including universities, employers or agents, without your written permission.','You can ask us at any time to see, correct or delete your information. If you are not selected, we will delete it within 12 months, unless you ask us to keep you informed about future cohorts.','By ticking the box below, you confirm that:'],
+ l:['The information you have given is true and complete to the best of your knowledge.','You agree that Safe Journey Program may store and use your information as described above.','You understand that applying does not guarantee selection, university admission, a scholarship or a visa.','You understand that applying is free. If you use our services, the service fee will be set out in a written agreement that you sign first, and it is paid only after the agreed services are completed. We will never ask you to pay money to "guarantee" a visa or admission.','You agree to be contacted by WhatsApp, phone or email about this application.'],f:[
+ {n:'consent',h:'Consent',q:'Your consent',t:'check',o:['I have read the statement above and I agree to all five points.']},
+ {n:'keep',h:'If you are not selected for Cohort 1, may we keep your details to tell you about future cohorts?',t:'radio',o:YN}]}];
+const F=S.flatMap(s=>s.f),by=Object.fromEntries(F.map(f=>[f.n,f]));
+const e_=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const val=o=>Array.isArray(o)?o[0]:o,lab=o=>Array.isArray(o)?o[1]:o;
+const form=document.getElementById('af'),ok=document.getElementById('af-ok'),$=id=>document.getElementById(id);
+const opt=f=>[...f.o,...(f.w?[OTHER]:[])];
+const field=f=>{const id='q-'+f.n,grp=['radio','check','date','file'].includes(f.t),d=`aria-describedby="${f.m?id+'-m ':''}${id}-e"`,req=f.x?'':' aria-required="true"';
+ const head=`<span class="ql"><span>${e_(f.q||f.h)}</span>${f.x?' <small>(optional)</small>':''}</span>`,hint=f.m?`<span class="qh" id="${id}-m">${e_(f.m)}</span>`:'';let b;
+ if(f.t==='radio'||f.t==='check')b=opt(f).map(o=>`<label class="op"><input type="${f.t==='check'?'checkbox':'radio'}" name="${f.n}" value="${e_(val(o))}"><span>${e_(lab(o))}</span></label>`).join('')+(f.w?`<div data-ot="${f.n}" hidden><input type="text" name="${f.n}_other" maxlength="200" dir="auto"></div>`:'');
+ else if(f.t==='country')b=`<select id="${id}" name="${f.n}" ${d}${req}><option value="">Choose a country</option>${Object.entries(C).map(([c,n])=>`<option value="${e_(n)}" data-c="${c}">${e_(n)}</option>`).join('')}<option value="Other">Other</option></select>`;
+ else if(f.t==='date')b=`<div class="dt">${[['d','Day',2,'bday-day'],['m','Month (1 to 12)',2,'bday-month'],['y','Year',4,'bday-year']].map(([k,l,n,a])=>`<label for="${id}-${k}"><span>${l}</span><input id="${id}-${k}" name="${f.n}_${k}" inputmode="numeric" maxlength="${n}" autocomplete="${a}"></label>`).join('')}</div>`;
+ else if(f.t==='file')b=`<span class="qh">A clear photo or a PDF, up to 5 MB each. If you do not have it yet, leave this empty and we will ask you for it later.</span><ul class="fl-l" id="${id}-l"></ul><div class="up"><input type="file" id="${id}" multiple accept="image/jpeg,image/png,application/pdf" ${d}><span>Choose files</span></div>`;
+ else if(f.t==='area')b=`<textarea id="${id}" name="${f.n}" maxlength="4000" dir="auto" ${d}${req}></textarea>`;
+ else b=`<input id="${id}" name="${f.n}" type="${f.t==='tel'||f.t==='email'?f.t:'text'}" maxlength="${f.t==='year'?4:200}" ${f.t==='year'?'inputmode="numeric"':''} ${f.t==='tel'||f.t==='email'?'dir="ltr"':'dir="auto"'} ${f.a?`autocomplete="${f.a}"`:''} ${d}${req}>`;
+ const er=`<p class="er" id="${id}-e"></p>`;
+ return grp?`<fieldset class="fq" data-f="${f.n}" ${d}><legend>${head}</legend>${hint}${b}${er}</fieldset>`:`<div class="fq" data-f="${f.n}"><label for="${id}">${head}</label>${hint}${b}${er}</div>`};
+form.innerHTML=`<div class="af-p"><p id="af-n"></p><div><i id="af-i"></i></div></div>`+S.map((s,i)=>`<div class="st" data-s="${i}" hidden><h2 tabindex="-1">${e_(s.t)}</h2>${(s.i||[]).map(p=>`<p>${e_(p)}</p>`).join('')}${s.l?`<ol>${s.l.map(p=>`<li>${e_(p)}</li>`).join('')}</ol>`:''}${s.f.map(field).join('')}</div>`).join('')
+ +`<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><div class="af-m note" id="af-m" role="alert"></div><div class="af-b"><button type="button" class="btn ghost" id="af-k"><span>Back</span></button><button type="submit" class="btn nx" id="af-x"></button></div>`;
+const el=form.elements,boxes=n=>[...form.querySelectorAll(`[name="${n}"]`)],wrap=n=>form.querySelector(`[data-f="${n}"]`);
+let step=0,files={cert:[],trans:[]},errs={},msg='',sending=false,busy=0,sid='',refNo='';
+const newId=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const lang=()=>document.documentElement.lang||'en';
+const T=(k,p={})=>{let s=(window.SJPt?SJPt(k):k).replace(/\{(\w+)\}/g,(_,x)=>p[x]);return lang()==='ar'?s.replace(/\d/g,x=>'٠١٢٣٤٥٦٧٨٩'[x]):s};
+const num=s=>s.replace(/[٠-٩]/g,x=>x.charCodeAt(0)-1632).replace(/[۰-۹]/g,x=>x.charCodeAt(0)-1776);
+const phone=s=>num(s).replace(/[\s().\-\u200e\u200f]/g,'').replace(/^00/,'+');
+const raw=f=>{if(f.t==='radio'){const c=boxes(f.n).find(x=>x.checked);return c?c.value:''}
+ if(f.t==='check')return boxes(f.n).filter(x=>x.checked).map(x=>x.value);
+ if(f.t==='date')return['y','m','d'].map(k=>num(el[f.n+'_'+k].value.trim()));
+ if(f.t==='file')return files[f.n];return el[f.n].value.trim()};
+const shown=f=>!f.if||f.if({test:raw(by.test)});
+const sync=()=>{F.forEach(f=>{if(f.w){const v=raw(f);form.querySelector(`[data-ot="${f.n}"]`).hidden=!(Array.isArray(v)?v.includes(OTHER):v===OTHER)}if(f.if)wrap(f.n).hidden=!shown(f)})};
+const check=f=>{if(!shown(f))return'';const v=raw(f);
+ if(f.w&&(Array.isArray(v)?v.includes(OTHER):v===OTHER)&&!el[f.n+'_other'].value.trim())return'Please write your answer in the box.';
+ if(f.t==='date'){if(!v.join(''))return'Please answer this question.';const[y,m,d]=v.map(Number),t=new Date(y,m-1,d),age=(Date.now()-t)/31557600000;return y>1900&&t.getFullYear()===y&&t.getMonth()===m-1&&t.getDate()===d&&age>=10&&age<100?'':'Please enter a real date of birth, for example 15, 6, 2005.'}
+ if(f.t==='file')return'';
+ if(!v.length)return f.x?'':f.n==='consent'?'Please tick the box to send your application.':'Please answer this question.';
+ if(f.t==='tel'&&!/^\+[1-9]\d{7,14}$/.test(phone(v)))return'Please start with + and your country code, for example +211 912 345 678.';
+ if(f.t==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return'Please check your email address.';
+ if(f.t==='year'){const y=+num(v);if(!(y>=1960&&y<=new Date().getFullYear()+8))return'Please enter a year, for example 2024.'}
+ return''};
+const showErr=n=>{const w=wrap(n),m=errs[n];w.classList.toggle('bad',!!m&&by[n].t!=='file');$('q-'+n+'-e').textContent=m?T(m[0],m[1]):'';w.querySelectorAll('input:not([type=file]),select,textarea').forEach(x=>m?x.setAttribute('aria-invalid','true'):x.removeAttribute('aria-invalid'))};
+const setErr=(n,m,p)=>{if(m)errs[n]=[m,p];else delete errs[n];showErr(n)};
+const drawFiles=n=>{const u=$('q-'+n+'-l');u.innerHTML='';files[n].forEach((x,i)=>{const li=document.createElement('li'),b=document.createElement('bdi'),r=document.createElement('button');b.textContent=x.name;r.type='button';r.textContent=T('Remove');r.setAttribute('aria-label',T('Remove')+' '+x.name);r.onclick=()=>{files[n].splice(i,1);setErr(n,'');drawFiles(n);$('q-'+n).focus()};li.append(b,r);u.append(li)})};
+const names=()=>{let dn;try{dn=new Intl.DisplayNames([lang()],{type:'region',fallback:'none'})}catch(e){}const sup=lang()!=='en'&&dn&&dn.resolvedOptions().locale.startsWith(lang());
+ form.querySelectorAll('option[data-c]').forEach(o=>{const own=window.SJPt?SJPt(C[o.dataset.c]):'';o.textContent=own&&own!==C[o.dataset.c]?own:(sup&&dn.of(o.dataset.c))||C[o.dataset.c]});
+ form.querySelectorAll('option:not([data-c])').forEach(o=>o.textContent=T(o.value||'Choose a country'))};
+const draw=()=>{form.querySelectorAll('.st').forEach((x,i)=>x.hidden=i!==step);$('af-n').textContent=T('Step {a} of {b}',{a:step+1,b:S.length});$('af-i').style.width=(step+1)/S.length*100+'%';
+ $('af-k').hidden=!step;$('af-k').disabled=sending;$('af-x').disabled=sending||busy>0;$('af-x').textContent=T(sending?'Sending…':busy?'Preparing your files…':step<S.length-1?'Next':'Send my application');
+ const m=$('af-m');m.className='af-m note'+(msg&&!sending?' bad':'');m.innerHTML=sending?T('Keep this page open. Files can take a few minutes on a slow connection.'):msg?T(msg):''};
+const redraw=()=>{names();$('af-ref').textContent=refNo;Object.keys(errs).forEach(showErr);['cert','trans'].forEach(drawFiles);form.querySelectorAll('[data-ot] input').forEach(x=>x.setAttribute('aria-label',T('Please write your answer in the box.')));draw()};
+/* a draft stays in this browser tab only, and goes when the tab is closed or the form is sent */
+const KEY='sjp-form';
+const save=()=>{try{const v={};F.forEach(f=>{if(f.t!=='file'&&f.n!=='consent')v[f.n]=raw(f);if(f.w)v[f.n+'_other']=el[f.n+'_other'].value});sessionStorage.setItem(KEY,JSON.stringify({v,step,sid}))}catch(e){}};
+const load=()=>{try{const d=JSON.parse(sessionStorage.getItem(KEY));if(!d)return;sid=d.sid;F.forEach(f=>{const x=d.v[f.n];if(x==null)return;if(f.t==='radio'||f.t==='check')boxes(f.n).forEach(b=>b.checked=[].concat(x).includes(b.value));else if(f.t==='date')['y','m','d'].forEach((k,i)=>el[f.n+'_'+k].value=x[i]);else el[f.n].value=x;if(f.w)el[f.n+'_other'].value=d.v[f.n+'_other']||''});
+ /* files cannot be kept in a draft, so go back no further than the step that asks for them */step=Math.min(d.step||0,1)}catch(e){}};
+const go=i=>{step=i;msg='';['cert','trans'].forEach(n=>setErr(n,''));draw();save();form.scrollIntoView();form.querySelector(`[data-s="${i}"] h2`).focus({preventScroll:true})};
+/* photos from phones are made smaller before sending, so the form works on slow connections */
+const shrink=async x=>{if(!/^image\/(jpeg|png)$/.test(x.type))return x;try{const b=await createImageBitmap(x,{imageOrientation:'from-image'}),k=Math.min(1,2200/Math.max(b.width,b.height));if(k===1&&x.size<1500000)return x;const c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(b,0,0,c.width,c.height);const o=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));return o&&o.size<x.size?new File([o],x.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):x}catch(e){return x}};
+const MB=1048576;
+['cert','trans'].forEach(n=>$('q-'+n).addEventListener('change',async ev=>{const picked=[...ev.target.files];ev.target.value='';setErr(n,'');busy++;draw();
+ for(const p of picked){if(files[n].length>=by[n].max){setErr(n,'You can upload up to {n} files here.',{n:by[n].max});break}
+  if(!/^(image\/(jpeg|png)|application\/pdf)$/.test(p.type)){setErr(n,'Please choose a photo (JPG or PNG) or a PDF.');continue}
+  const x=await shrink(p);if(x.size>5*MB){setErr(n,'This file is larger than 5 MB. Please choose a smaller one.');continue}
+  if([...files.cert,...files.trans].reduce((a,b)=>a+b.size,x.size)>20*MB){setErr(n,'Your files are too large together. Please remove one.');break}
+  files[n].push(x);drawFiles(n)}
+ busy--;draw()}));
+const b64=x=>new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.onerror=j;f.readAsDataURL(x)});
+const send=async()=>{sid=sid||newId();save();sending=true;msg='';draw();const answers={};
+ F.forEach(f=>{if(f.t==='file')return;let v=shown(f)?raw(f):'';const o=f.w?el[f.n+'_other'].value.trim():'',sw=x=>f.w&&x===OTHER&&o?OTHER+': '+o:x;
+  if(f.t==='date')v=v[0]+'-'+v[1].padStart(2,'0')+'-'+v[2].padStart(2,'0');else if(f.t==='tel')v=phone(v);else if(f.t==='year')v=num(v);else if(Array.isArray(v))v=v.map(sw).join(', ');else v=sw(v);answers[f.h]=v});
+ const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),330000);
+ try{const up=[];for(const n of['cert','trans'])for(const x of files[n])up.push({kind:n,name:x.name,type:x.type,data:await b64(x)});
+  let ref;if(!APPLY_URL)ref='PREVIEW (nothing was sent)';
+  else{const r=await fetch(APPLY_URL,{method:'POST',body:JSON.stringify({id:sid,language:lang(),website:el.website.value,answers,files:up}),signal:ctl.signal});const j=await r.json();if(!j.ok)throw Error(j.error);ref=j.ref}
+  sending=false;try{sessionStorage.removeItem(KEY)}catch(e){}form.reset();files={cert:[],trans:[]};sid='';refNo=ref;step=0;sync();redraw();form.hidden=true;ok.hidden=false;ok.scrollIntoView();ok.querySelector('h2').focus({preventScroll:true})
+ }catch(e){sending=false;msg='Your application was not confirmed. Check your internet connection and press send again. Your answers are still here, and sending twice will not create two applications.';draw()}finally{clearTimeout(tm)}};
+form.addEventListener('submit',e=>{e.preventDefault();if(sending||busy)return;let bad;S[step].f.forEach(f=>{const m=check(f);if(f.t!=='file')setErr(f.n,m);if(m&&!bad)bad=f});
+ if(bad){const w=wrap(bad.n);w.scrollIntoView({block:'center'});(bad.w&&!form.querySelector(`[data-ot="${bad.n}"]`).hidden?el[bad.n+'_other']:w.querySelector('input,select,textarea')).focus({preventScroll:true});return}
+ step<S.length-1?go(step+1):send()});
+$('af-k').addEventListener('click',()=>go(step-1));
+form.addEventListener('change',e=>{const w=e.target.closest('[data-f]');if(!w||e.target.type==='file')return;const f=by[w.dataset.f];
+ if(f.none&&e.target.checked)boxes(f.n).forEach(b=>{if((e.target.value===f.none)!==(b.value===f.none))b.checked=false});
+ sync();if(errs[f.n])setErr(f.n,check(f));save()});
+/* errors clear while typing, not on leaving the box: a late change would move the Next button away from the finger */
+form.addEventListener('input',e=>{const w=e.target.closest('[data-f]');if(!w||e.target.type==='file')return;save();const f=by[w.dataset.f];if(errs[f.n])setErr(f.n,check(f))});
+/* opening the form again after sending starts a fresh one */
+const reopen=()=>{if(form.hidden&&!document.getElementById('p-form').classList.contains('on')){form.hidden=false;ok.hidden=true}};addEventListener('hashchange',reopen);addEventListener('sjp-route',reopen);
+addEventListener('beforeunload',e=>{if(sending)e.preventDefault()});
+load();sync();redraw();addEventListener('sjp-lang',redraw);
+}
+</script>
 <script>try{var l=localStorage.getItem("sjp-lang");if(/^(fr|sw|rw|de|ar)$/.test(l))document.write('<script src="/i18n/'+l+'.js"><\/script>')}catch(e){}</script>
 <script>
 {
@@ -757,6 +927,7 @@ const sel=document.getElementById('lang'),lb=[...sel.querySelectorAll('button')]
 const ldClose=()=>{ld.classList.remove('open');ldb.setAttribute('aria-expanded','false')};
 ldb.addEventListener('click',e=>{e.stopPropagation();const o=ld.classList.toggle('open');ldb.setAttribute('aria-expanded',o)});
 document.addEventListener('click',e=>{if(!ld.contains(e.target))ldClose()});document.addEventListener('keydown',e=>{if(e.key==='Escape')ldClose()});
+window.SJPt=k=>{const l=document.documentElement.lang;return(l!=='en'&&(D[l]||{})[norm(k)])||k};
 const apply=l=>{const d=l==='en'?{}:(D[l]||{});const miss=[];
  document.querySelectorAll('.stack td[data-l]').forEach(c=>c.removeAttribute('data-l'));
  units.forEach(u=>{const v=d[u.k];if(l!=='en'&&v==null)miss.push(u.k);
@@ -764,7 +935,7 @@ const apply=l=>{const d=l==='en'?{}:(D[l]||{});const miss=[];
   else if(u.svg)u.e.textContent=v==null?u.o:v;
   else u.e.innerHTML=v==null?u.o:v});
  {const c=document.getElementById('copy');c.textContent=c.textContent.replace(/\d{4}/,new Date().getFullYear())}if(l==='ar'){const AD='٠١٢٣٤٥٦٧٨٩';const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=tw.nextNode()){if(!/\d/.test(n.nodeValue)||n.parentNode.closest('script,style,#lang,#ld'))continue;n.nodeValue=n.nodeValue.replace(/(\d),(?=\d{3}\b)/g,'$1٬').replace(/(\d)\.(?=\d)/g,'$1٫').replace(/(^|[^A-Za-z\d])(\d+)/g,(m,a,d)=>a+d.replace(/\d/g,x=>AD[x]))}}document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';lb.forEach(b=>{const on=b.dataset.l===l;b.classList.toggle('on',on);b.setAttribute('aria-current',on)});const fb=sel.querySelector('[data-l="'+l+'"] .fl');lcur.innerHTML=fb.outerHTML.replace(/fg([bt])/g,'fg$12')+l.toUpperCase();ldClose();try{localStorage.setItem('sjp-lang',l)}catch(e){}
- const pg=document.querySelector('.page.on');const h=pg&&pg.id!=='p-home'&&pg.querySelector('h1');document.title=(h?h.textContent+' · ':'')+'Safe Journey Program';if(window.SJPfix)SJPfix()};
+ const pg=document.querySelector('.page.on');const h=pg&&pg.id!=='p-home'&&pg.querySelector('h1');document.title=(h?h.textContent+' · ':'')+'Safe Journey Program';if(window.SJPfix)SJPfix();dispatchEvent(new Event('sjp-lang'))};
 const pick=l=>{if(l==='en'||D[l])return apply(l);const f=document.createElement('script');f.src='/i18n/'+l+'.js';f.onload=()=>apply(l);f.onerror=()=>{f.remove();ldClose()};document.head.append(f)};
 lb.forEach(b=>b.addEventListener('click',()=>pick(b.dataset.l)));
 const retitle=()=>{const l=document.documentElement.lang;if(l!=='en'){const pg=document.querySelector('.page.on');const h=pg&&pg.id!=='p-home'&&pg.querySelector('h1');document.title=(h?h.textContent+' · ':'')+'Safe Journey Program'}};addEventListener('hashchange',retitle);addEventListener('sjp-route',retitle);

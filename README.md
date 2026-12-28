@@ -21,14 +21,14 @@ Live site: https://safejourneyprogram.com
 
 ## What the site does
 
-Visitors can compare the four programmes, see what each one asks for, read practical guides (German levels, costs, scholarships, visas) and then apply. The site has no accounts, no database and no server code. Applications are collected with Google Forms:
+Visitors can compare the four programmes, see what each one asks for, read practical guides (German levels, costs, scholarships, visas) and then apply. The site has no accounts and no database of its own. Applications come in through two forms:
 
-- [Cohort 1 application form](https://safejourneyprogram.com/apply/form), a Google Form shown inside the site, open to South Sudanese applicants wherever they live
-- [Waitlist form](https://forms.gle/Jb7dwrDeg7TqxeLf6), for applicants from other countries, which are coming soon
+- [Cohort 1 application form](https://safejourneyprogram.com/apply/form), the site's own form, open to South Sudanese applicants wherever they live. It works in all six languages and takes photos or PDFs of certificates and transcripts. A Google Apps Script saves the answers in a private Google Sheet and the files in a private Drive folder
+- [Waitlist form (Google Forms)](https://forms.gle/Jb7dwrDeg7TqxeLf6), for applicants from other countries, which are coming soon
 
 Main features:
 
-- 14 pages, each with its own address and browser title
+- 15 pages, each with its own address and browser title
 - Six languages, including Arabic with a right-to-left layout
 - Layouts for phones, tablets and computers
 - A programme comparison table that turns into stacked rows on small screens
@@ -57,7 +57,7 @@ Main features:
 | `/privacy` | What information SJP collects, how it is used and how long it is kept |
 | `/faq` | Common questions in four groups: applying, money, programmes and language, visas and safety |
 | `/apply` | The application form, the waitlist and what to prepare |
-| `/apply/form` | The Cohort 1 application form, inside the site |
+| `/apply/form` | The Cohort 1 application form, in 8 short steps |
 
 Unknown addresses get `404.html`, which shows the home page.
 
@@ -104,7 +104,7 @@ To build:
 python3 build_deploy.py path/to/master/index.html .
 ```
 
-It should print `built 14 pages`. The script does this:
+It should print `built 15 pages`. The script does this:
 
 1. Moves the translation dictionary out of the master into one file per language in `i18n/`, so visitors download only the language they choose.
 2. Writes one HTML file per page. Every file holds the full site, but opens on its own page with its own title and canonical link.
