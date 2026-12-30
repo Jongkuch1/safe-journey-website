@@ -45,7 +45,7 @@ Main features:
 | --- | --- |
 | `/` | Introduction, the four pathways and quick links |
 | `/about` | Who SJP is, vision, where it works, values, the team |
-| `/programmes` | Side-by-side comparison and help choosing |
+| `/programmes` | Side-by-side comparison and help choosing, eligibility criteria |
 | `/programmes/university` | Bachelor's and Master's routes, documents and money |
 | `/programmes/ausbildung` | Vocational training, visa requirements and example fields |
 | `/programmes/conferences` | Conferences and fellowships, who can apply, funding types |
