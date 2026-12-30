@@ -44,7 +44,7 @@ Main features:
 | Address | What is on it |
 | --- | --- |
 | `/` | Introduction, the four pathways and quick links |
-| `/about` | Who SJP is, vision and mission, where it works, values, the team |
+| `/about` | Who SJP is, vision, where it works, values, the team |
 | `/programmes` | Side-by-side comparison and help choosing |
 | `/programmes/university` | Bachelor's and Master's routes, documents and money |
 | `/programmes/ausbildung` | Vocational training, visa requirements and example fields |
