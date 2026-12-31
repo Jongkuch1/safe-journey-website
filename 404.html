@@ -228,7 +228,7 @@ footer ul{gap:0}footer li a{display:inline-block;padding:7px 0}
 @media(min-width:1241px){nav.main>a,.dd-l{padding-inline:5px}header .btn{padding:0 18px;white-space:nowrap}header :is(.brand,.btn){flex-shrink:0}:is(html:lang(sw),html:lang(rw),html:lang(de)) nav.main :is(a,.dd-l):not(.sub a){font-size:15px;padding-inline:4px}}
 .tm .eb{width:44px;height:44px;border:0;padding:0;border-radius:50%;background:var(--tint);color:var(--or);display:grid;place-items:center;cursor:pointer}.tm .eb:hover,.tm .eb[aria-expanded=true]{background:var(--or);color:#fff}.tm{position:relative}.ep{position:absolute;top:100%;inset-inline-start:0;z-index:5;margin-top:8px;max-width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:10px 14px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 12px 30px rgba(12,35,64,.14);font-size:15px}.ep[hidden]{display:none}.cp{min-height:44px;padding:0 20px;border:1.5px solid var(--or);border-radius:999px;background:#fff;color:var(--or);font:600 15px "Josefin Sans",sans-serif;cursor:pointer}.cp:hover{background:var(--or);color:#fff}.em a{display:inline-block;padding:9px 0;color:var(--or);font-weight:600;overflow-wrap:anywhere}.pv p a{color:var(--or);font-weight:600}.fm a{display:inline-block;padding:7px 0;font-size:15px}
 /* application form */
-.af-w{max-width:780px}.af[hidden],.af [hidden]{display:none!important}
+.af-w{max-width:780px}.af[hidden],.af [hidden]{display:none!important}.ph .lead a{color:#fff!important;font-weight:600}#af-r{margin-bottom:28px}@media(max-width:700px){#p-form section,#p-waitlist section{padding-top:24px}#af-r{margin-bottom:20px}}.af-w:has(#af[hidden]) #af-r{display:none}
 .af-p{margin-bottom:26px}.af-p p{font-weight:600;color:var(--or);margin-bottom:8px}.af-p div{height:8px;border-radius:9px;background:var(--tint);overflow:hidden}.af-p i{display:block;height:100%;width:0;background:var(--or);border-radius:9px;transition:width .25s}
 .af h2{font-size:clamp(25px,3.2vw,32px);margin-bottom:8px}.af h2:focus{outline:none}
 .af .st>p{color:var(--mute)}.af .st>ol{margin:12px 0;padding-inline-start:24px;color:var(--mute)}.af .st>ol li{margin:6px 0}
@@ -681,20 +681,6 @@ footer ul{gap:0}footer li a{display:inline-block;padding:7px 0}
 <section><div class="w" style="max-width:900px" id="faqs"></div></section>
 </main>
 
-<!-- ================= APPLY ================= -->
-<main class="page" id="p-apply">
-<div class="ph"><div class="w"><p class="crumb"><a href="#home">Home</a> / Apply</p><span class="pill open">Admissions open: Cohort 1</span><h1>Apply for <span class="o">Cohort 1</span></h1>
-<p class="lead">The application is free and takes about 15 minutes. Our team reviews every application and contacts you about the next step.</p></div></div>
-<section><div class="w grid g2">
-  <div class="box t ch"><h2 style="font-size:26px;margin-bottom:12px">I am South Sudanese</h2><p>Cohort 1 is open to you wherever you live, including in Uganda, Kenya or Rwanda.</p><a class="btn" href="#form">Open the application form <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><small>The form is here on our website, in six languages.</small></div>
-  <div class="box ch"><h2 style="font-size:26px;margin-bottom:12px">I am from another country</h2><p>More countries are coming soon. Join the waitlist and we will tell you when yours opens.</p><a class="btn ghost" href="#waitlist">Join the waitlist <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><small>It takes about 1 minute and it is free.</small></div>
-</div></section>
-<section><div class="w grid g2">
-  <div class="box"><h3>Before you start, have ready</h3><ul class="ticks"><li>Your contact details, including WhatsApp</li><li>Your highest education level, school and grades</li><li>Which countries and programmes interest you</li><li>Your English and German level, and any test scores</li><li>Your passport status</li><li>A clear photo or PDF of your certificate and transcripts, if you have them</li><li><span>A CV, if you have one. You can make one with the free <a href="https://europass.europa.eu/en/create-europass-cv" target="_blank" rel="noopener" style="color:var(--or)">Europass CV templates</a></span></li><li>A rough idea of how you will fund your journey</li></ul><p class="mute" style="margin-top:14px">Check the <a href="#prog-elig" style="color:var(--or)">eligibility criteria</a> before you apply.</p></div>
-  <div class="box t"><h3>The form covers 8 short sections</h3><ol class="mini"><li>Contact details and location</li><li>Education</li><li>Destination and programme</li><li>Languages</li><li>Passport</li><li>Funding</li><li>About you</li><li>Consent and data protection</li></ol></div>
-</div></section>
-</main>
-
 <!-- ================= CONTACT ================= -->
 <main class="page" id="p-contact">
 <div class="ph"><div class="w"><p class="crumb"><a href="#home">Home</a> / Contact</p><h1>Contact <span class="o">us</span></h1>
@@ -710,9 +696,9 @@ footer ul{gap:0}footer li a{display:inline-block;padding:7px 0}
 
 <!-- ================= APPLICATION FORM ================= -->
 <main class="page" id="p-form">
-<div class="ph"><div class="w"><p class="crumb"><a href="#home">Home</a> / <a href="#apply">Apply</a> / Application form</p><h1>Cohort 1 <span class="o">application form</span></h1>
-<p class="lead">For South Sudanese nationals, wherever they live. Applying is free.</p></div></div>
-<section><div class="w af-w"><form class="af" id="af" novalidate></form>
+<div class="ph"><div class="w"><p class="crumb"><a href="#home">Home</a> / Apply</p><h1>Cohort 1 <span class="o">application form</span></h1>
+<p class="lead">For South Sudanese nationals, wherever they live. If you are from another country, <a href="#waitlist">join the waitlist</a>.</p></div></div>
+<section><div class="w af-w"><details class="q" id="af-r"><summary>Before you start, have ready</summary><div><p style="margin-bottom:12px">The application is free and takes about 15 minutes. Our team reviews every application and contacts you about the next step.</p><ul class="ticks"><li>Your contact details, including WhatsApp</li><li>Your highest education level, school and grades</li><li>Which countries and programmes interest you</li><li>Your English and German level, and any test scores</li><li>Your passport status</li><li>A clear photo or PDF of your certificate and transcripts, if you have them</li><li><span>A CV, if you have one. You can make one with the free <a href="https://europass.europa.eu/en/create-europass-cv" target="_blank" rel="noopener" style="color:var(--or)">Europass CV templates</a></span></li><li>A rough idea of how you will fund your journey</li></ul><p class="mute" style="margin-top:14px">Check the <a href="#prog-elig" style="color:var(--or)">eligibility criteria</a> before you apply.</p></div></details><form class="af" id="af" novalidate></form>
 <div class="af" id="af-ok" hidden><h2 tabindex="-1">Thank you. We have your application.</h2><p><span>Your reference number is</span> <b id="af-ref" dir="ltr"></b></p><p>Please write it down.</p><p>Our team will review your application and contact you by WhatsApp, phone or email.</p><p class="note">Be careful of anyone who asks you for money in the name of Safe Journey Program. Applying is free.</p></div>
 </div></section>
 </main>
@@ -776,23 +762,24 @@ const progs=P.map(p=>p[0]).concat('programmes');
 const nav=document.getElementById('nav'),mb=document.getElementById('mb'),dd=document.getElementById('dd'),ddb=dd.querySelector('.dd-a'),tb=document.getElementById('tb');
 const phone=matchMedia('(max-width:700px)'),fold=()=>document.querySelectorAll('.more').forEach(d=>d.open=!phone.matches);fold();phone.addEventListener('change',fold);
 const stick=document.getElementById('stick'),endcta=document.getElementById('endcta'),foot=document.querySelector('footer');let cur='home',first=true;
-const bar=()=>{tb.classList.toggle('show',scrollY>700);const end=endcta.hidden?foot:endcta;stick.classList.toggle('show',scrollY>500&&cur!=='apply'&&cur!=='form'&&cur!=='waitlist'&&end.getBoundingClientRect().top>innerHeight-40)};
+const bar=()=>{tb.classList.toggle('show',scrollY>700);const end=endcta.hidden?foot:endcta;stick.classList.toggle('show',scrollY>500&&cur!=='form'&&cur!=='waitlist'&&end.getBoundingClientRect().top>innerHeight-40)};
 const closeMenus=()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded','false');dd.classList.remove('open');ddb.setAttribute('aria-expanded','false')};
-const pageOf=h=>{if(pages.includes(h))return[h,null];const el=document.getElementById(h);const pg=el&&el.closest('.page');return pg?[pg.id.slice(2),h]:['home',null]};
+/* #apply is the application form */
+const pageOf=h=>{if(h==='apply')h='form';if(pages.includes(h))return[h,null];const el=document.getElementById(h);const pg=el&&el.closest('.page');return pg?[pg.id.slice(2),h]:['home',null]};
 const PATHS=!!document.querySelector('meta[name="sjp-paths"]')&&/^https?:$/.test(location.protocol);
-const pathOf=pg=>pg==='home'?'/':(pg==='form'||pg==='waitlist'?'/apply/'+pg:P.some(p=>p[0]===pg)?'/programmes/'+pg:'/'+pg);
+const pathOf=pg=>pg==='home'?'/':(pg==='form'?'/apply':pg==='waitlist'?'/apply/waitlist':P.some(p=>p[0]===pg)?'/programmes/'+pg:'/'+pg);
 const SECTIONS={"about-who":"who-we-are","about-vm":"vision-and-mission","about-where":"where-we-work","about-values":"values","about-team":"team","prog-compare":"compare","prog-choose":"choose","prog-elig":"eligibility","uni-glance":"at-a-glance","uni-who":"who","uni-routes":"routes","uni-money":"money","uni-how":"how-we-help","uni-docs":"documents","aus-what":"what-it-is","aus-who":"who","aus-glance":"at-a-glance","aus-a":"route-a","aus-b":"route-b","aus-fields":"fields","aus-know":"good-to-know","conf-why":"why","conf-who":"who","conf-fund":"funding","conf-how":"how-we-help","conf-tips":"tips","ap-rules":"rules","ap-what":"what-it-is","ap-who":"who","ap-how":"how-we-help","ap-after":"afterwards","hw-steps":"steps","hw-time":"timings","g-german":"learning-german","g-cv":"cv","g-money":"costs","g-schol":"scholarships","g-visa":"visas","g-other":"volunteering","g-safe":"stay-safe"};
 const urlOf=h=>{const[pg,anchor]=pageOf(h||'home');const b=pathOf(pg);return SECTIONS[anchor]?b+'/'+SECTIONS[anchor]:b};
 const byPath={};pages.forEach(p=>byPath[pathOf(p)]=p);Object.keys(SECTIONS).forEach(k=>byPath[urlOf(k)]=k);
 const fixLinks=()=>{if(!PATHS)return;document.querySelectorAll('a[href^="#"]').forEach(a=>{const h=decodeURIComponent(a.getAttribute('href').slice(1));if(h)a.setAttribute('href',urlOf(h))})};
 const route=()=>{if(!PATHS)return[decodeURIComponent(location.hash.slice(1))||'home'];
  const hash=decodeURIComponent(location.hash.slice(1)),path=decodeURIComponent(location.pathname).replace(/\/+$/,'')||'/',last=path.split('/').pop();
- const h=hash&&(pages.includes(hash)||SECTIONS[hash])?hash:byPath[path]||(pages.includes(last)?last:'home');const u=urlOf(h);
+ const h=hash&&(hash==='apply'||pages.includes(hash)||SECTIONS[hash])?hash:byPath[path]||(pages.includes(last)?last:'home');const u=urlOf(h);
  if(u!==location.pathname+location.hash)history.replaceState(null,'',u);return[h]};
 const go=()=>{const[h]=route();const[pg,anchor]=pageOf(h);
  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+pg));
  nav.querySelectorAll('a[data-g]').forEach(a=>{const on=a.dataset.g===pg;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
- cur=pg;endcta.hidden=['apply','form','waitlist','privacy','services'].includes(pg);
+ cur=pg;endcta.hidden=['form','waitlist','privacy','services'].includes(pg);
  dd.classList.toggle('on',progs.includes(pg));
  closeMenus();
  if(anchor){requestAnimationFrame(()=>document.getElementById(anchor).scrollIntoView())}else scrollTo(0,0);

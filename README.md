@@ -23,8 +23,8 @@ Live site: https://safejourneyprogram.com
 
 Visitors can compare the four programmes, see what each one asks for, read practical guides (German levels, costs, scholarships, visas) and then apply. The site has no accounts and no database of its own. Applications come in through two forms:
 
-- [Cohort 1 application form](https://safejourneyprogram.com/apply/form), the site's own form, open to South Sudanese applicants wherever they live. It works in all six languages and takes photos or PDFs of certificates and transcripts. A Google Apps Script saves the answers in a private Google Sheet and the files in a private Drive folder
-- [Waitlist form](https://safejourneyprogram.com/apply/waitlist), for applicants from other countries, which are coming soon. The same script saves it in its own tab and emails the team about each new person
+- [Cohort 1 application form](https://safejourneyprogram.com/apply), the site's own form, open to South Sudanese applicants wherever they live. It works in all six languages and takes photos or PDFs of certificates and transcripts. A Google Apps Script saves the answers in a private Google Sheet and the files in a private Drive folder
+- [Waitlist form](https://safejourneyprogram.com/apply/waitlist), for applicants from other countries, which are coming soon. The same script saves it in its own tab
 
 The [Contact page](https://safejourneyprogram.com/contact) lists the official email addresses for general questions, applications, partnerships and finance.
 
@@ -59,9 +59,8 @@ Main features:
 | `/privacy` | What information SJP collects, how it is used and how long it is kept |
 | `/faq` | Common questions in four groups: applying, money, programmes and language, visas and safety |
 | `/contact` | The official email addresses, by topic |
-| `/apply` | The application form, the waitlist and what to prepare |
-| `/apply/form` | The Cohort 1 application form, in 8 short steps |
-| `/apply/waitlist` | The waitlist form for applicants from other countries |
+| `/apply` | The Cohort 1 application form, in 8 short steps, with a list of what to prepare. `/apply/form` opens it too |
+| `/apply/waitlist` | The waitlist form for applicants from other countries. `/waitlist` opens it too |
 
 Unknown addresses get `404.html`, which shows the home page.
 
