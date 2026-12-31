@@ -77,7 +77,7 @@ about/team/ ...         one folder per page section, a copy of its page (generat
 i18n/                   translations, one file per language (generated)
 img/                    photos taken out of the master (generated)
 sitemap.xml, robots.txt for search engines (generated)
-email/                  Facebook and LinkedIn icons used in the automatic emails (added by hand)
+email/                  Logo and Facebook and LinkedIn icons used in the automatic emails (added by hand)
 build_deploy.py         the script that writes all the files above
 docs/screenshots/       images used in this README
 ```
