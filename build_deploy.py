@@ -15,12 +15,41 @@ This script writes, into the output folder:
   - img/ (the photos embedded in the master);
   - sitemap.xml and robots.txt.
 Each page file carries <meta name="sjp-paths">, which switches the router
-to clean addresses, plus its own <title> and canonical link.
+to clean addresses, plus its own <title>, description and canonical link.
+
+Search engines and link previews need the logo as real files, so these stay in
+the output folder and are added by hand, not generated: favicon.ico,
+favicon.png, apple-touch-icon.png, logo.png and share.png. Keep their names,
+because Google asks for a favicon address that doesn't change.
 """
-import base64, hashlib, json, os, re, sys
+import base64, hashlib, html as htm, json, os, re, sys
 
 SITE = 'https://safejourneyprogram.com'
+NAME = 'Safe Journey Program'
 src, out = sys.argv[1], sys.argv[2]
+
+# The short text search engines and link previews can show under each page title.
+DESCRIPTIONS = {
+    'home': 'Safe Journey Program (SJP) guides South Sudanese and other African applicants to study, vocational training, conferences and au pair stays in Germany and Europe.',
+    'about': 'Who we are, our vision and values, where we work and the team behind Safe Journey Program.',
+    'programmes': 'Compare our four programmes: university, vocational training (Ausbildung), conferences and fellowships, and au pair. See who can apply for each one.',
+    'university': "Study for a Bachelor's or Master's degree in Germany: who can apply, routes into a university, money, documents and how we help.",
+    'ausbildung': 'Vocational training (Ausbildung) in Germany: what it is, who can apply, the key requirements, the two routes and popular fields.',
+    'conferences': 'International conferences and fellowships in Europe for African students, graduates and professionals: who can apply, types of funding and how we help.',
+    'au-pair': "Live with a host family in Germany as an au pair: Germany's rules, who can apply, how we help and what you can do after your year.",
+    'how-it-works': 'The 8 steps every Safe Journey Program applicant follows, from registration onwards, and how long each one takes.',
+    'services': 'What Safe Journey Program provides: advice, finding opportunities, and help with applications and documents across our four programmes.',
+    'guides': 'Practical guides to learning German, CV templates, costs and proof of money, scholarships, visas and staying safe.',
+    'fees': 'How the Safe Journey Program fee works: applying is free, and your fee is agreed with you one-to-one and written into a contract.',
+    'privacy': 'What information Safe Journey Program asks for, why we need it, who sees it and what you can ask us to do with it.',
+    'faq': 'Answers to common questions about applying to Safe Journey Program, money, programmes, language, visas and safety.',
+    'apply': 'Apply for Cohort 1 of Safe Journey Program, open to South Sudanese nationals wherever they live, or join the waitlist for other countries.',
+    'contact': 'Contact Safe Journey Program: email addresses for general questions, applications, partnerships and finance.',
+    'form': 'The Safe Journey Program application form for Cohort 1, for South Sudanese nationals wherever they live. Applying is free.',
+    'waitlist': 'Join the Safe Journey Program waitlist if you are from a country other than South Sudan. We contact you when applications open there.',
+}
+for f in ('favicon.ico', 'favicon.png', 'apple-touch-icon.png', 'logo.png', 'share.png'):
+    assert os.path.exists(os.path.join(out, f)), 'missing logo file in the output folder: ' + f
 s = open(src, encoding='utf-8').read()
 
 # The form must know where to send applications, or people would lose their answers.
@@ -51,6 +80,42 @@ pages = re.findall(r'<main class="page[^"]*" id="p-([^"]+)"', s)
 progs = ['university', 'ausbildung', 'conferences', 'au-pair']
 path_of = lambda p: '/' if p == 'home' else ('/apply/' + p if p in ('form', 'waitlist') else '/programmes/' + p if p in progs else '/' + p)
 
+missing = [p for p in pages if p not in DESCRIPTIONS]
+assert not missing, 'add to DESCRIPTIONS: %s' % missing
+
+# The master's icon is embedded, which Google can't fetch. Point to the files instead.
+ICONS = ('<link rel="icon" href="/favicon.ico" sizes="48x48">\n'
+         '<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">\n'
+         '<link rel="apple-touch-icon" href="/apple-touch-icon.png">')
+s, n = re.subn(r'<link rel="icon"[^>]*href="data:[^"]*"[^>]*>', lambda m: ICONS, s)
+assert n == 1, 'expected one embedded icon in the master, found %d' % n
+
+# Tells Google the site's name and logo. Only the home page carries it.
+SITE_DATA = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        {'@type': 'WebSite', '@id': SITE + '/#website', 'name': NAME,
+         'alternateName': ['SJP', 'safejourneyprogram.com'], 'url': SITE + '/',
+         'publisher': {'@id': SITE + '/#organization'}},
+        {'@type': 'Organization', '@id': SITE + '/#organization', 'name': NAME,
+         'alternateName': 'SJP', 'url': SITE + '/', 'logo': SITE + '/logo.png',
+         'description': DESCRIPTIONS['home'], 'email': 'info@safejourneyprogram.com'},
+    ],
+}
+
+def head_tags(pg, title):
+    e = lambda t: htm.escape(t, quote=True)
+    tags = ['<meta name="description" content="' + e(DESCRIPTIONS[pg]) + '">']
+    for k, v in (('type', 'website'), ('site_name', NAME), ('title', title),
+                 ('description', DESCRIPTIONS[pg]), ('url', SITE + path_of(pg)),
+                 ('image', SITE + '/share.png'), ('image:width', '1200'),
+                 ('image:height', '630'), ('image:alt', NAME + ' logo')):
+        tags.append('<meta property="og:' + k + '" content="' + e(v) + '">')
+    tags.append('<meta name="twitter:card" content="summary_large_image">')
+    if pg == 'home':
+        tags.append('<script type="application/ld+json">' + json.dumps(SITE_DATA, ensure_ascii=False) + '</script>')
+    return '\n'.join(tags)
+
 # Section addresses come from the SECTIONS table in the page script.
 sections = json.loads(re.search(r'const SECTIONS=(\{.*?\});', s).group(1))
 
@@ -63,6 +128,8 @@ def page_html(pg):
         t = re.search(r'id="p-' + re.escape(pg) + r'".*?<h1>(.*?)</h1>', h, re.S).group(1)
         t = re.sub(r'<[^>]+>', '', t).strip()
         h = re.sub(r'<title>.*?</title>', '<title>' + t + ' · Safe Journey Program</title>', h, count=1, flags=re.S)
+    title = htm.unescape(re.search(r'<title>(.*?)</title>', h, re.S).group(1))
+    h = h.replace('</title>', '</title>\n' + head_tags(pg, title), 1)
     # Links stay as #page in the HTML, because the translation keys contain them;
     # the script rewrites them to clean addresses once translations are applied.
     return h

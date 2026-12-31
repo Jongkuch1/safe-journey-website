@@ -30,7 +30,7 @@ The [Contact page](https://safejourneyprogram.com/contact) lists the official em
 
 Main features:
 
-- 16 pages, each with its own address and browser title
+- 17 pages, each with its own address and browser title
 - Six languages, including Arabic with a right-to-left layout
 - Layouts for phones, tablets and computers
 - A programme comparison table that turns into stacked rows on small screens
@@ -58,6 +58,7 @@ Main features:
 | `/fees` | How the fee is agreed, plus the disclaimer |
 | `/privacy` | What information SJP collects, how it is used and how long it is kept |
 | `/faq` | Common questions in four groups: applying, money, programmes and language, visas and safety |
+| `/contact` | The official email addresses, by topic |
 | `/apply` | The application form, the waitlist and what to prepare |
 | `/apply/form` | The Cohort 1 application form, in 8 short steps |
 | `/apply/waitlist` | The waitlist form for applicants from other countries |
@@ -80,6 +81,9 @@ i18n/                   translations, one file per language (generated)
 img/                    photos taken out of the master (generated)
 sitemap.xml, robots.txt for search engines (generated)
 email/                  Logo and Facebook and LinkedIn icons used in the automatic emails (added by hand)
+favicon.ico, favicon.png, apple-touch-icon.png
+                        the logo in browser tabs, on Google and on phones (added by hand)
+logo.png, share.png     the logo for Google and the picture shown when a link is shared (added by hand)
 build_deploy.py         the script that writes all the files above
 docs/screenshots/       images used in this README
 ```
@@ -108,14 +112,15 @@ To build:
 python3 build_deploy.py path/to/master/index.html .
 ```
 
-It should print `built 16 pages`. The script does this:
+It should print `built 17 pages`. The script does this:
 
 1. Moves the translation dictionary out of the master into one file per language in `i18n/`, so visitors download only the language they choose.
 2. Writes one HTML file per page. Every file holds the full site, but opens on its own page with its own title and canonical link.
 3. Adds a `sjp-paths` meta tag, which tells the page script to use clean addresses like `/about` instead of `#about`.
 4. Writes a folder for each page section, so `/about/team` opens the About page at the team. Addresses never contain a `#`.
 5. Saves the photos embedded in the master as files in `img/`.
-6. Writes `404.html`, `sitemap.xml` and `robots.txt`.
+6. Adds a description and link preview tags to every page, and the site name and logo details for Google to the home page.
+7. Writes `404.html`, `sitemap.xml` and `robots.txt`.
 
 After the first load, moving between pages happens in the browser with no full reload. Old links such as `/#about` or `/about#about-team` are sent to the new address.
 
@@ -128,6 +133,8 @@ After the first load, moving between pages happens in the browser with no full r
 5. Commit everything and push to `main`.
 
 To add a page, add a `<main class="page" id="p-name">` block with an `<h1>` to the master and link to it with `#name`. The build picks it up and creates `/name`. A new page under `/programmes/` also has to be added to `progs` in `build_deploy.py` and to the programme list in the master's script.
+
+Every page also needs a short description in `DESCRIPTIONS` in `build_deploy.py`. Google can show it under the page title.
 
 To add a section with its own address, give it an `id` and add that `id` with its address name to the `SECTIONS` table in the master's script. The build stops with a message if one is missing.
 
@@ -171,4 +178,5 @@ Another static host works too if it serves `folder/index.html` for `/folder` and
 | Some text stays in English | The English text changed and no longer matches its translation key |
 | `AttributeError: 'NoneType' object has no attribute 'group'` when building | The script was given the built `index.html` instead of the master file |
 | A change disappeared | It was made in a built page and the next build replaced it |
+| Google shows an old logo or none | Google updates it by itself, days to weeks after it visits the home page again. Keep the name `favicon.ico` unchanged |
 | Only English works locally | The page was opened as a file, so the files in `/i18n/` could not load |
