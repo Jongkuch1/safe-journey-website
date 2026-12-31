@@ -26,6 +26,8 @@ Visitors can compare the four programmes, see what each one asks for, read pract
 - [Cohort 1 application form](https://safejourneyprogram.com/apply/form), the site's own form, open to South Sudanese applicants wherever they live. It works in all six languages and takes photos or PDFs of certificates and transcripts. A Google Apps Script saves the answers in a private Google Sheet and the files in a private Drive folder
 - [Waitlist form](https://safejourneyprogram.com/apply/waitlist), for applicants from other countries, which are coming soon. The same script saves it in its own tab and emails the team about each new person
 
+The [Contact page](https://safejourneyprogram.com/contact) lists the official email addresses for general questions, applications, partnerships and finance.
+
 Main features:
 
 - 16 pages, each with its own address and browser title
