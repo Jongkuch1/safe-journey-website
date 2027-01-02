@@ -227,7 +227,7 @@ footer ul{gap:0}footer li a{display:inline-block;padding:7px 0}
 @media(min-width:1241px){nav.main>a,.dd-l{padding-inline:5px}header .btn{padding:0 18px;white-space:nowrap}header :is(.brand,.btn){flex-shrink:0}:is(html:lang(sw),html:lang(rw),html:lang(de)) nav.main :is(a,.dd-l):not(.sub a){font-size:15px;padding-inline:4px}}
 .tm .eb{width:44px;height:44px;border:0;padding:0;border-radius:50%;background:var(--tint);color:var(--or);display:grid;place-items:center;cursor:pointer}.tm .eb:hover,.tm .eb[aria-expanded=true]{background:var(--or);color:#fff}.tm{position:relative}.ep{position:absolute;top:100%;inset-inline-start:0;z-index:5;margin-top:8px;max-width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:10px 14px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 12px 30px rgba(12,35,64,.14);font-size:15px}.ep[hidden]{display:none}.cp{min-height:44px;padding:0 20px;border:1.5px solid var(--or);border-radius:999px;background:#fff;color:var(--or);font:600 15px "Josefin Sans",sans-serif;cursor:pointer}.cp:hover{background:var(--or);color:#fff}.em a{display:inline-block;padding:9px 0;color:var(--or);font-weight:600;overflow-wrap:anywhere}.pv p a{color:var(--or);font-weight:600}.fm a{display:inline-block;padding:7px 0;font-size:15px}
 /* application form */
-.af-w{max-width:780px}.af[hidden],.af [hidden]{display:none!important}.ph .lead a{color:#fff!important;font-weight:600}#af-r{margin-bottom:28px}@media(max-width:700px){#p-form section,#p-waitlist section{padding-top:24px}#af-r{margin-bottom:20px}}.af-w:has(#af[hidden]) #af-r{display:none}
+.af-w{max-width:780px}.af[hidden],.af [hidden]{display:none!important}.ph .lead a{color:#fff!important;font-weight:600}#af-r{margin-bottom:28px}@media(max-width:700px){#p-form section,#p-waitlist section{padding-top:24px}#af-r{margin-bottom:20px}}.af-w:has(#af[hidden]) #af-r{display:none}#wl.ss>:not([data-f=w_country]){display:none}#wl-ss .btn{margin-top:12px}
 .af-p{margin-bottom:26px}.af-p p{font-weight:600;color:var(--or);margin-bottom:8px}.af-p div{height:8px;border-radius:9px;background:var(--tint);overflow:hidden}.af-p i{display:block;height:100%;width:0;background:var(--or);border-radius:9px;transition:width .25s}
 .af h2{font-size:clamp(25px,3.2vw,32px);margin-bottom:8px}.af h2:focus{outline:none}
 .af .st>p{color:var(--mute)}.af .st>ol{margin:12px 0;padding-inline-start:24px;color:var(--mute)}.af .st>ol li{margin:6px 0}
@@ -698,6 +698,7 @@ footer ul{gap:0}footer li a{display:inline-block;padding:7px 0}
 <div class="ph"><div class="w"><p class="crumb"><a href="#home">Home</a> / Apply</p><h1>Cohort 1 <span class="o">application form</span></h1>
 <p class="lead">For South Sudanese nationals, wherever they live. If you are from another country, <a href="#waitlist">join the waitlist</a>.</p></div></div>
 <section><div class="w af-w"><details class="q" id="af-r"><summary>Before you start, have ready</summary><div><p style="margin-bottom:12px">The application is free and takes about 15 minutes. Our team reviews every application and contacts you about the next step.</p><ul class="ticks"><li>Your contact details, including WhatsApp</li><li>Your highest education level, school and grades</li><li>Which countries and programmes interest you</li><li>Your English and German level, and any test scores</li><li>Your passport status</li><li>A clear photo or PDF of your certificate and transcripts, if you have them</li><li><span>A CV, if you have one. You can make one with the free <a href="https://europass.europa.eu/en/create-europass-cv" target="_blank" rel="noopener" style="color:var(--or)">Europass CV templates</a></span></li><li>A rough idea of how you will fund your journey</li></ul><p class="mute" style="margin-top:14px">Check the <a href="#prog-elig" style="color:var(--or)">eligibility criteria</a> before you apply.</p></div></details><form class="af" id="af" novalidate></form>
+<div class="af" id="af-dup" hidden><h2 tabindex="-1">You have already applied</h2><p>We already have your application, so you do not need to send another one. Each person can apply only once.</p><p>Your reference number is in the email we sent you when you applied. Please check your spam folder too.</p><p><span>To correct something or send a missing document, write to</span> <a href="mailto:apply@safejourneyprogram.com" dir="ltr" style="color:var(--or);font-weight:600">apply@safejourneyprogram.com</a></p><p class="note">If you have not applied before, go back and use your own email address.</p><p style="margin-top:20px"><button type="button" class="btn ghost" id="af-again">Go back</button></p></div>
 <div class="af" id="af-ok" hidden><h2 tabindex="-1">Thank you. We have your application.</h2><p><span>Your reference number is</span> <b id="af-ref" dir="ltr"></b></p><p>Please write it down.</p><p>Our team will review your application and contact you by WhatsApp, phone or email.</p><p class="note">Be careful of anyone who asks you for money in the name of Safe Journey Program. Applying is free.</p></div>
 </div></section>
 </main>
@@ -879,7 +880,7 @@ const field=f=>{const id='q-'+f.n,grp=['radio','check','date','file'].includes(f
 form.innerHTML=`<div class="af-p"><p id="af-n"></p><div><i id="af-i"></i></div></div>`+S.map((s,i)=>`<div class="st" data-s="${i}" hidden><h2 tabindex="-1">${e_(s.t)}</h2>${(s.i||[]).map(p=>`<p>${e_(p)}</p>`).join('')}${s.l?`<ol>${s.l.map(p=>`<li>${e_(p)}</li>`).join('')}</ol>`:''}${s.f.map(field).join('')}</div>`).join('')
  +`<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><div class="af-m note" id="af-m" role="alert"></div><div class="af-b"><button type="button" class="btn ghost" id="af-k"><span>Back</span></button><button type="submit" class="btn nx" id="af-x"></button></div>`;
 wl.innerHTML=W.map(field).join('')+`<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><div class="af-m note" id="wl-m" role="alert"></div><div class="af-b"><button type="submit" class="btn nx" id="wl-x"></button></div>`;
-wl.querySelector('[data-f=w_country]').insertAdjacentHTML('beforeend','<div class="note" id="wl-ss" style="margin-top:12px" hidden><p>Applications are already open for South Sudanese nationals, wherever they live.</p><p><a href="#form" style="color:var(--or);font-weight:600">Open the application form</a></p></div>');
+wl.querySelector('[data-f=w_country]').insertAdjacentHTML('beforeend','<div class="note" id="wl-ss" style="margin-top:12px" hidden><p>You do not need the waitlist. Applications are already open for South Sudanese nationals, wherever they live.</p><a class="btn" id="wl-go" href="#form">Open the application form</a></div>');
 const at=n=>form.elements[n]||wl.elements[n],boxes=n=>[...document.querySelectorAll(`.af [name="${n}"]`)],wrap=n=>document.querySelector(`.af [data-f="${n}"]`);
 /* files: {name, size, blob, uid, st: up (uploading), done or fail} */
 let step=0,files={cert:[],trans:[]},queue=Promise.resolve(),note='',errs={},msg='',sending=false,busy=0,sid='',refNo='';
@@ -918,7 +919,13 @@ const KEY='sjp-form';
 const save=()=>{try{const v={};F.forEach(f=>{if(f.t!=='file'&&f.n!=='consent')v[f.n]=raw(f);if(f.w)v[f.n+'_other']=at(f.n+'_other').value});sessionStorage.setItem(KEY,JSON.stringify({v,step,sid}))}catch(e){}};
 const load=()=>{try{const d=JSON.parse(sessionStorage.getItem(KEY));if(!d)return;sid=d.sid;F.forEach(f=>{const x=d.v[f.n];if(x==null)return;if(f.t==='radio'||f.t==='check')boxes(f.n).forEach(b=>b.checked=[].concat(x).includes(b.value));else if(f.t==='date')['y','m','d'].forEach((k,i)=>at(f.n+'_'+k).value=x[i]);else at(f.n).value=x;if(f.w)at(f.n+'_other').value=d.v[f.n+'_other']||''});
  /* files cannot be kept in a draft, so go back no further than the step that asks for them */step=Math.min(d.step||0,1)}catch(e){}};
-const go=i=>{step=i;msg='';if(i===S.length-1)wake();['cert','trans'].forEach(n=>setErr(n,''));draw();save();form.scrollIntoView();form.querySelector(`[data-s="${i}"] h2`).focus({preventScroll:true})};
+/* one application per person: ask the script in the background after the first step; sending checks again */
+let asked='';
+const dup=()=>{sending=false;msg='';draw();form.hidden=true;$('af-dup').hidden=false;$('af-dup').scrollIntoView({block:'center'});$('af-dup').querySelector('h2').focus({preventScroll:true})};
+const ask=async()=>{const c={name:raw(by.name),phone:phone(raw(by.phone)),email:raw(by.email),dob:dobOf(raw(by.dob))},k=JSON.stringify(c);if(!APPLY_URL||asked===k)return;asked=k;if(!sid){sid=newId();save()}
+ try{const j=await post({check:c});if(asked===k){if(!j.ok)asked='';else if(j.applied){asked='';if(!sending&&!form.hidden)dup()}}}catch(e){if(asked===k)asked=''}};
+const dobOf=v=>v[0]+'-'+v[1].padStart(2,'0')+'-'+v[2].padStart(2,'0');
+const go=i=>{if(i===1&&!step)ask();step=i;msg='';if(i===S.length-1)wake();['cert','trans'].forEach(n=>setErr(n,''));draw();save();form.scrollIntoView();form.querySelector(`[data-s="${i}"] h2`).focus({preventScroll:true})};
 /* photos from phones are made smaller before sending, so the form works on slow connections */
 const shrink=async x=>{if(!/^image\/(jpeg|png)$/.test(x.type))return x;try{const b=await createImageBitmap(x,{imageOrientation:'from-image'}),k=Math.min(1,2200/Math.max(b.width,b.height));if(k===1&&x.size<1500000)return x;const c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(b,0,0,c.width,c.height);const o=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));return o&&o.size<x.size?new File([o],x.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):x}catch(e){return x}};
 const MB=1048576;
@@ -937,7 +944,7 @@ const upload=it=>{if(!sid){sid=newId();save()}it.st='up';queue=queue.then(async(
 const wake=()=>{if(APPLY_URL)fetch(APPLY_URL).catch(()=>{})};
 const send=async()=>{sid=sid||newId();save();sending=true;msg='';note=T('Saving your application…');draw();const answers={};
  F.forEach(f=>{if(f.t==='file')return;let v=shown(f)?raw(f):'';const o=f.w?at(f.n+'_other').value.trim():'',sw=x=>f.w&&x===OTHER&&o?OTHER+': '+o:x;
-  if(f.t==='date')v=v[0]+'-'+v[1].padStart(2,'0')+'-'+v[2].padStart(2,'0');else if(f.t==='tel')v=phone(v);else if(f.t==='year')v=num(v);else if(Array.isArray(v))v=v.map(sw).join(', ');else v=sw(v);answers[f.h]=v});
+  if(f.t==='date')v=dobOf(v);else if(f.t==='tel')v=phone(v);else if(f.t==='year')v=num(v);else if(Array.isArray(v))v=v.map(sw).join(', ');else v=sw(v);answers[f.h]=v});
  const all=[...files.cert,...files.trans];
  try{let j;for(let i=0;i<2;i++){
    all.filter(x=>x.st==='fail').forEach(upload);
@@ -945,26 +952,29 @@ const send=async()=>{sid=sid||newId();save();sending=true;msg='';note=T('Saving 
    await queue;note=T('Saving your application…');draw();
    j=APPLY_URL?await post({language:lang(),website:form.elements.website.value,answers,uploads:all.map(x=>x.uid)}):{ok:true,ref:'PREVIEW (nothing was sent)'};
    if(j.error!=='files')break;all.forEach(x=>x.st='fail')}
-  if(!j.ok)throw Error(j.error);const ref=j.ref;
+  if(j.error==='applied')return dup();if(!j.ok)throw Error(j.error);const ref=j.ref;
   sending=false;try{sessionStorage.removeItem(KEY)}catch(e){}form.reset();files={cert:[],trans:[]};sid='';refNo=ref;step=0;sync();redraw();form.hidden=true;ok.hidden=false;ok.scrollIntoView();ok.querySelector('h2').focus({preventScroll:true})
  }catch(e){sending=false;msg='Your application was not confirmed. Check your internet connection and press send again. Your answers are still here, and sending twice will not create two applications.';draw()}};
 form.addEventListener('submit',e=>{e.preventDefault();if(sending||busy)return;let bad;S[step].f.forEach(f=>{const m=check(f);if(f.t!=='file')setErr(f.n,m);if(m&&!bad)bad=f});
  if(bad){const w=wrap(bad.n);w.scrollIntoView({block:'center'});(bad.w&&!form.querySelector(`[data-ot="${bad.n}"]`).hidden?at(bad.n+'_other'):w.querySelector('input,select,textarea')).focus({preventScroll:true});return}
  step<S.length-1?go(step+1):send()});
 $('af-k').addEventListener('click',()=>go(step-1));
+$('af-again').addEventListener('click',()=>{$('af-dup').hidden=true;form.hidden=false;go(0)});
 form.addEventListener('change',e=>{const w=e.target.closest('[data-f]');if(!w||e.target.type==='file')return;const f=by[w.dataset.f];
  if(f.none&&e.target.checked)boxes(f.n).forEach(b=>{if((e.target.value===f.none)!==(b.value===f.none))b.checked=false});
  sync();if(errs[f.n])setErr(f.n,check(f));save()});
 /* errors clear while typing, not on leaving the box: a late change would move the Next button away from the finger */
 form.addEventListener('input',e=>{const w=e.target.closest('[data-f]');if(!w||e.target.type==='file')return;save();const f=by[w.dataset.f];if(errs[f.n])setErr(f.n,check(f))});
 /* opening the form again after sending starts a fresh one */
-const reopen=()=>{if(wl.hidden&&!document.getElementById('p-waitlist').classList.contains('on')){wl.hidden=false;$('wl-ok').hidden=true}if(form.hidden&&!document.getElementById('p-form').classList.contains('on')){form.hidden=false;ok.hidden=true}};addEventListener('hashchange',reopen);addEventListener('sjp-route',reopen);
+const reopen=()=>{if(wl.hidden&&!document.getElementById('p-waitlist').classList.contains('on')){wl.hidden=false;$('wl-ok').hidden=true}if(form.hidden&&!document.getElementById('p-form').classList.contains('on')){form.hidden=false;ok.hidden=true;if(!$('af-dup').hidden){$('af-dup').hidden=true;step=0;draw()}}};addEventListener('hashchange',reopen);addEventListener('sjp-route',reopen);
 let woken;const warm=()=>{if(!woken&&document.querySelector('#p-form.on,#p-waitlist.on')){woken=1;wake()}};addEventListener('hashchange',warm);addEventListener('sjp-route',warm);warm();
 addEventListener('beforeunload',e=>{if(sending)e.preventDefault()});
 /* waitlist */
 let wId='',wBusy=false,wMsg='';
-const wDraw=()=>{$('wl-x').disabled=wBusy;$('wl-x').textContent=T(wBusy?'Sending…':'Join the waitlist');const m=$('wl-m');m.className='af-m note'+(wMsg?' bad':'');m.textContent=wMsg?T(wMsg):'';$('wl-ss').hidden=raw(by.w_country)!=='South Sudan'};
-wl.addEventListener('submit',async e=>{e.preventDefault();if(wBusy)return;let bad;W.forEach(f=>{const m=check(f);setErr(f.n,m);bad=bad||(m&&f)});
+const wDraw=()=>{$('wl-x').disabled=wBusy;$('wl-x').textContent=T(wBusy?'Sending…':'Join the waitlist');const m=$('wl-m');m.className='af-m note'+(wMsg?' bad':'');m.textContent=wMsg?T(wMsg):'';const ss=raw(by.w_country)==='South Sudan';$('wl-ss').hidden=!ss;wl.classList.toggle('ss',ss)};
+/* what they already typed goes along to the application */
+$('wl-go').addEventListener('click',()=>{['name','phone','email'].forEach(n=>{if(!at(n).value&&at('w_'+n).value)at(n).value=at('w_'+n).value});save()});
+wl.addEventListener('submit',async e=>{e.preventDefault();if(wBusy||raw(by.w_country)==='South Sudan')return;let bad;W.forEach(f=>{const m=check(f);setErr(f.n,m);bad=bad||(m&&f)});
  if(bad){const w=wrap(bad.n);w.scrollIntoView({block:'center'});w.querySelector('input,select').focus({preventScroll:true});return}
  wId=wId||newId();wBusy=true;wMsg='';wDraw();
  try{const v=Object.fromEntries(W.map(f=>[f.h,[].concat(raw(f)).join(', ')]));v[by.w_phone.h]=phone(raw(by.w_phone));

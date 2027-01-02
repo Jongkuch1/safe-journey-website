@@ -24,7 +24,7 @@ Live site: https://safejourneyprogram.com
 Visitors can compare the four programmes, see what each one asks for, read practical guides (German levels, costs, scholarships, visas) and then apply. The site has no accounts and no database of its own. Applications come in through two forms:
 
 - [Cohort 1 application form](https://safejourneyprogram.com/apply), the site's own form, open to South Sudanese applicants wherever they live. It works in all six languages and takes photos or PDFs of certificates and transcripts. A Google Apps Script saves the answers in a private Google Sheet and the files in a private Drive folder
-- [Waitlist form](https://safejourneyprogram.com/apply/waitlist), for applicants from other countries, which are coming soon. The same script saves it in its own tab
+- [Waitlist form](https://safejourneyprogram.com/apply/waitlist), for applicants from other countries, which are coming soon. The same script saves it in its own tab. Anyone who chooses South Sudan is sent to the application instead
 
 The [Contact page](https://safejourneyprogram.com/contact) lists the official email addresses for general questions, applications, partnerships and finance.
 
